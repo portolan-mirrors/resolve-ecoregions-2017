@@ -14,12 +14,12 @@ The 846 terrestrial ecoregions of the world in 14 biomes and 8 realms, with the 
 
 | Column | Type | Meaning |
 |---|---|---|
-| `OBJECTID` | int32 | Source column. Sequential feature number from 1 to 847 in RESOLVE's file. Stored as Real in the shapefile, here INTEGER with values unchanged. Not a stable identifier across releases; use `ECO_ID`. |
+| `OBJECTID` | int32 | Source column. Sequential feature number in RESOLVE's file. Stored as Real in the shapefile, here INTEGER with values unchanged. Not a stable identifier across releases; use `ECO_ID`. |
 | `ECO_NAME` | string | Source column. Ecoregion name, unique per row. 'Rock and Ice' is the one row that is not an ecoregion (`ECO_ID` 0). |
 | `BIOME_NUM` | int32 | Source column. Biome number, 1 to 14, decoded by `BIOME_NAME` and the `biomes` code table. Stored as Real in the shapefile, here INTEGER. The Rock and Ice row carries 11 (Tundra's number) with `BIOME_NAME` 'N/A'; filter on `BIOME_NAME`, not on `BIOME_NUM`, to exclude it. |
 | `BIOME_NAME` | string | Source column. One of the 14 terrestrial biomes of Dinerstein et al. 2017, or 'N/A' for Rock and Ice. |
 | `REALM` | string | Source column. Biogeographic realm: Afrotropic, Antarctica, Australasia, Indomalayan, Nearctic, Neotropic, Oceania or Palearctic; 'N/A' for Rock and Ice. The paper speaks of seven realms; the data has these eight. |
-| `ECO_BIOME_` | string | Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Seven Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (the catalog guide, ../AGENTS.md, has the query). |
+| `ECO_BIOME_` | string | Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Some Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (the catalog guide, ../AGENTS.md, has the query). |
 | `NNH` | int64 | Source column. Nature Needs Half category code, decoded by `NNH_NAME` and the `nnh` code table: 1 Half Protected, 2 Nature Could Reach Half Protected, 3 Nature Could Recover, 4 Nature Imperiled, 0 for Rock and Ice (not assessed). Thresholds are those of Dinerstein et al. 2017. |
 | `ECO_ID` | int64 | Source column. RESOLVE's ecoregion identifier, unique per row; 0 is Rock and Ice. The join key to other datasets built on Ecoregions 2017, such as Google Earth Engine's `RESOLVE/ECOREGIONS/2017`. |
 | `SHAPE_LENG` | float64 | Source column. Perimeter in the shapefile's geographic coordinates, so in degrees, not metres, like `SHAPE_AREA`. RESOLVE does not document it. |
@@ -61,11 +61,19 @@ ORDER BY km2 DESC;
 | `biomes` | Biomes | `COLOR_BIO` | Boreal Forests/Taiga `#7AB6F5`; Deserts & Xeric Shrublands `#CC6767`; Flooded Grasslands & Savannas `#BEE7FF`; Mangroves `#FE01C4`; Mediterranean Forests, Woodlands & Scrub `#FE0000`; Montane Grasslands & Shrublands `#D6C39D`; N/A `#FFEAAF`; Temperate Broadleaf & Mixed Forests `#00734C`; Temperate Conifer Forests `#458970`; Temperate Grasslands, Savannas & Shrublands `#FEFF73`; Tropical & Subtropical Coniferous Forests `#88CE66`; Tropical & Subtropical Dry Broadleaf Forests `#CCCD65`; Tropical & Subtropical Grasslands, Savannas & Shrublands `#FEAA01`; Tropical & Subtropical Moist Broadleaf Forests `#38A700`; Tundra `#9ED7C2` |
 | `nature-needs-half` | Nature Needs Half | `COLOR_NNH` | Half Protected `#257339`; N/A `#E2E2E0`; Nature Could Reach Half Protected `#7BC141`; Nature Could Recover `#F9A91B`; Nature Imperiled `#EE1E23` |
 
+## Uses and limits
+
+- Dinerstein et al. 2017 made the map to assess, ecoregion by ecoregion, how far each is from having half its area protected; the Nature Needs Half columns are that assessment.
+- It suits global and regional summaries by ecoregion, biome or realm, such as the area query above, and joins on `ECO_ID` to other products built on it, such as the [Earth Engine copy](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017).
+- Do not read `NNH` as today's protection status: it is the 2017 assessment.
+- Do not use the PMTiles for analysis: tiles are simplified for display. Query the GeoParquet.
+- Do not count or average over the 'Rock and Ice' row (`ECO_ID` 0); it is not an ecoregion.
+
 ## Known limitations
 
 - The shapefile has 847 features: the 846 ecoregions of Dinerstein et al. 2017 and one 'Rock and Ice' feature (`ECO_ID` 0) with 'N/A' for biome, realm and Nature Needs Half. Exclude it with `ECO_ID <> 0` when you count ecoregions.
 - The Rock and Ice feature has `BIOME_NUM` 11, the number of Tundra. Group by `BIOME_NAME`, or exclude `ECO_ID` 0, before you aggregate by biome number.
-- The `ECO_BIOME_` prefix is not always the realm: seven Oceania ecoregions carry `NO` (Neotropic), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13.
+- The `ECO_BIOME_` prefix is not always the realm: some Oceania ecoregions carry `NO` (Neotropic), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13. The [catalog guide](../AGENTS.md) has the query that lists them.
 - Dinerstein et al. 2017 speak of seven biogeographic realms; the data has eight `REALM` values, counting Antarctica.
 - `SHAPE_AREA` is in square degrees and `SHAPE_LENG` in degrees, not metric units. RESOLVE does not document them. Use `area_km2`.
 - 69 source polygons are invalid (DuckDB `ST_IsValid`). They were repaired with `ST_MakeValid`; no feature was dropped.
@@ -79,4 +87,4 @@ ORDER BY km2 DESC;
 
 ## Citation
 
-Dinerstein, E., D. Olson, A. Joshi, C. Vynne, N. D. Burgess, E. Wikramanayake, N. Hahn, et al. 2017. “An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm.” BioScience 67 (6): 534–545. https://doi.org/10.1093/biosci/bix014.
+Dinerstein, E., D. Olson, A. Joshi, C. Vynne, N. D. Burgess, E. Wikramanayake, N. Hahn, et al. 2017. “An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm.” BioScience 67 (6): 534–545. [doi:10.1093/biosci/bix014](https://doi.org/10.1093/biosci/bix014).

@@ -44,7 +44,7 @@ WHERE ECO_ID <> 0
 GROUP BY ALL ORDER BY latitude_band;
 ```
 
-- **The `ECO_BIOME_` prefix is not always the realm.** Seven Oceania ecoregions carry the Neotropic prefix `NO`, and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13. Use `REALM` and `BIOME_NAME`, not the code:
+- **The `ECO_BIOME_` prefix is not always the realm.** Seven Oceania ecoregions carry the Neotropic prefix `NO` (the query below lists them), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13. Use `REALM` and `BIOME_NAME`, not the code:
 
 ```sql
 SELECT ECO_NAME, REALM, ECO_BIOME_, BIOME_NUM

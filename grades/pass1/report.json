@@ -1,0 +1,75 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/resolve-ecoregions-2017/catalog (local tree at commit 57349b3, with sync tooling; data files linked in at their relative paths)",
+ "repo": "/home/ubuntu/resolve-ecoregions-2017",
+ "grade": "C",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {"grade": "none", "reason": "rashid 0.5.2: 0 errors, 0 warnings, 1 info (PTL-PRO-002: RESOLVE publishes no STAC, so no canonical link)."},
+ "invented_claims": 1,
+ "areas": {
+  "machine-contract": {"grade": "A", "summary": "rashid clean; all 18 table:columns described; NNH, BIOME_NUM and ECO_BIOME_ decoded with code tables; ECO_ID join documented."},
+  "honesty": {"grade": "C", "summary": "One unsupported claim in the root README (F1). Other checked claims agree with data and the paper; a few hand-written counts will drift (F2)."},
+  "documentation": {"grade": "B", "summary": "README and AGENTS at both levels cover data, creator, rows, vintage, schema, quickstart, limitations, joins, CRS, quirks, recipes; citations use bare URLs (F3)."},
+  "access": {"grade": "A", "summary": "7 queries on published URLs succeed, including a code-table join and a bbox-covering point lookup; 7 claim checks hold."},
+  "visuals": {"grade": "B", "summary": "Thumbnail passes; three data-driven styles in RESOLVE colours with one default; legends match the data but show a bare 'N/A' entry (F4)."},
+  "organization": {"grade": "A", "summary": "One collection holding one dataset; code tables are metadata assets of the same dataset; short lowercase ids."},
+  "maintenance": {"grade": "A", "summary": "updated is the sync time, via names the RESOLVE site, email contact, nav links on root and collection, docs generated; no broken links."},
+  "concision": {"grade": "A", "summary": "No filler; quirks stated once; AGENTS do not repeat extents, licences or row counts."}
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {"met": true, "evidence": "tools/ build the catalog; vcs and issues links match the remote (/repo/vcs_link_matches_remote)."},
+   "ci": {"met": true, "evidence": "ci.yml runs rashid on pull_request (/repo/ci_validates_on_pull_request); docs-check.yml runs tests/test_queries.py and the claim checks weekly (/repo/ci_checks_docs_on_schedule)."},
+   "logo": {"met": true, "evidence": "_assets/icon.png 64x64 loads; leaf over four biome bands reads at small size (viewed icon.png)."},
+   "registry": {"met": true, "evidence": "Waived for a registry submission (/registry/submission)."}
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {"met": true, "evidence": "0 errors, 0 warnings (/rashid)."},
+   "candid": {"met": false, "evidence": "No section on suggested or inappropriate uses (F5)."},
+   "narrative": {"met": true, "evidence": "Collection README 'What the data describes' explains ecoregions, the 2017 revision and Nature Needs Half."},
+   "experience": {"met": true, "evidence": "Thumbnail passes visual checks; ecoregion, biome and NNH styles differ; bbox-covering point query runs."}
+  }
+ },
+ "computation": [
+  "Step 1 ceiling: none (rashid 0 errors, 0 warnings).",
+  "Step 2 areas: machine A, honesty C, documentation B, access A, visuals B, organization A, maintenance A, concision A.",
+  "Step 3 combine: lowest C; 5 of the other 7 areas are A, so raise one step to B.",
+  "Step 4 honesty cap: 1 invented claim caps at C. Grade C.",
+  "Step 5 ceiling: none. Grade C.",
+  "Step 6 A requirements: not applicable (grade below A).",
+  "Step 7 A+: not applicable. Final C."
+ ],
+ "findings": [
+  {"id": "F1", "area": "honesty", "severity": "invented", "kind": "unsupported", "where": {"node": ".", "file": "docs/root/README.md", "line": 9},
+   "quote": "Ecoregions 2017 is the standard global frame of terrestrial ecoregions and biomes.",
+   "fact": null, "evidence": "No link or source supports 'the standard'. The paper and the RESOLVE site do not say it; the wording comes from the portolan-data request.",
+   "fix": "Remove the sentence or replace it with a sourced statement of how the map is used."},
+  {"id": "F2", "area": "honesty", "severity": "minor", "kind": "drift-prone", "where": {"node": "ecoregions", "file": "docs/ecoregions/README.md", "line": 68},
+   "quote": "The `ECO_BIOME_` prefix is not always the realm: seven Oceania ecoregions carry `NO` (Neotropic)",
+   "fact": "/queries", "evidence": "Correct today (the catalog guide's query returns 7 Oceania rows), but the README states the count by hand with no query beside it; OBJECTID's '1 to 847' is also hand-written.",
+   "fix": "Drop the hand-written counts from the README and point to the catalog guide's query."},
+  {"id": "F3", "area": "documentation", "severity": "minor", "kind": "weak", "where": {"node": ".", "file": "docs/root/README.md", "line": 27},
+   "quote": "BioScience 67 (6): 534–545. https://doi.org/10.1093/biosci/bix014.",
+   "fact": null, "evidence": "The citation at both levels ends with a bare URL, which the data browser renders as text.",
+   "fix": "Write the DOI as a markdown link."},
+  {"id": "F4", "area": "visuals", "severity": "minor", "kind": "weak", "where": {"node": "ecoregions", "file": "docs/ecoregions/README.md", "line": 62},
+   "quote": "Half Protected `#257339`; N/A `#E2E2E0`;",
+   "fact": "/nodes/1/legend_checks", "evidence": "Both legends hold an 'N/A' entry, which is the Rock and Ice row; neither the legend nor the style description says so.",
+   "fix": "Say in each legend style's description that 'N/A' is the Rock and Ice row."},
+  {"id": "F5", "area": "documentation", "severity": "minor", "kind": "missing", "where": {"node": "ecoregions", "file": "docs/ecoregions/README.md", "line": null},
+   "quote": null, "fact": null, "evidence": "No section says what the data is suited for or not suited for (A+ candid).",
+   "fix": "Add a short, sourced section on uses and inappropriate uses."}
+ ],
+ "checked": {
+  "collections_read": [".", "ecoregions"],
+  "claims_checked": 24,
+  "unverified": [
+   {"quote": "[Dinerstein et al. 2017](https://doi.org/10.1093/biosci/bix014)", "where": {"node": ".", "file": "docs/root/README.md", "line": 7}, "reason": "doi.org answered 403 to the link checker (/links/refused); the article page was read separately with a browser fetch."}
+  ]
+ }
+}

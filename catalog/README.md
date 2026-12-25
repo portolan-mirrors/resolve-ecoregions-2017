@@ -6,7 +6,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as RESOLVE s
 
 Mirror of [RESOLVE's Ecoregions 2017](https://ecoregions.appspot.com/), the 846 terrestrial ecoregions of the world in 14 biomes and 8 realms with their Nature Needs Half categories ([Dinerstein et al. 2017](https://doi.org/10.1093/biosci/bix014)), as GeoParquet with PMTiles map tiles, styles in RESOLVE's colours and decoded code tables. Converted from RESOLVE's shapefile with attribute values unchanged, under CC BY 4.0. Start with the [agent guide](AGENTS.md).
 
-Ecoregions 2017 is the standard global frame of terrestrial ecoregions and biomes. Dinerstein et al. 2017 use it to measure, for each ecoregion, how far it is from having half its area protected. The Earth Engine catalog carries the same dataset as [RESOLVE/ECOREGIONS/2017](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017). For finer US ecoregions, see the US EPA Level III Ecoregions in the [Geoconnex catalog](https://storage.googleapis.com/harvest-geoconnex-us/stac/ref-ecoregions_level3/collection.json).
+Dinerstein et al. 2017 built Ecoregions 2017 to measure, for each ecoregion, how far it is from having half its area protected. The Earth Engine catalog carries the same dataset as [RESOLVE/ECOREGIONS/2017](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017). For finer US ecoregions, see the US EPA Level III Ecoregions in the [Geoconnex catalog](https://storage.googleapis.com/harvest-geoconnex-us/stac/ref-ecoregions_level3/collection.json).
 
 ## Collections
 
@@ -24,4 +24,4 @@ The collection has one GeoParquet file with every attribute, a PMTiles file for 
 
 ## Citation
 
-Dinerstein, E., D. Olson, A. Joshi, C. Vynne, N. D. Burgess, E. Wikramanayake, N. Hahn, et al. 2017. “An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm.” BioScience 67 (6): 534–545. https://doi.org/10.1093/biosci/bix014.
+Dinerstein, E., D. Olson, A. Joshi, C. Vynne, N. D. Burgess, E. Wikramanayake, N. Hahn, et al. 2017. “An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm.” BioScience 67 (6): 534–545. [doi:10.1093/biosci/bix014](https://doi.org/10.1093/biosci/bix014).

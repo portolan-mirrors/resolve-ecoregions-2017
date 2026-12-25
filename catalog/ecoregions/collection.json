@@ -47,7 +47,7 @@
   ],
   "attribution": "Ecoregions 2017 © RESOLVE, Dinerstein et al. 2017",
   "sci:doi": "10.1093/biosci/bix014",
-  "sci:citation": "Dinerstein, E., D. Olson, A. Joshi, C. Vynne, N. D. Burgess, E. Wikramanayake, N. Hahn, et al. 2017. “An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm.” BioScience 67 (6): 534–545. https://doi.org/10.1093/biosci/bix014.",
+  "sci:citation": "Dinerstein, E., D. Olson, A. Joshi, C. Vynne, N. D. Burgess, E. Wikramanayake, N. Hahn, et al. 2017. “An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm.” BioScience 67 (6): 534–545. doi:10.1093/biosci/bix014.",
   "extent": {
     "spatial": {
       "bbox": [
@@ -114,23 +114,23 @@
       "href": "./styles/biomes.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Biomes",
-      "description": "The 14 biomes in RESOLVE's biome colours (`COLOR_BIO`), one legend entry per `BIOME_NAME`.",
+      "description": "The 14 biomes in RESOLVE's biome colours (`COLOR_BIO`), one legend entry per `BIOME_NAME`. 'N/A' is the Rock and Ice row (`ECO_ID` 0), which is not an ecoregion.",
       "roles": [
         "style"
       ],
-      "file:size": 2003,
-      "file:checksum": "122040e87560d0920e3390c6aa2c01e8efe244fb425ea4b9f2eddc262471005f547b"
+      "file:size": 2074,
+      "file:checksum": "122037dba8461b7621a5b8e83935becf14add8d1766ae86c762954bccb25df0bbe07"
     },
     "style-nature-needs-half": {
       "href": "./styles/nature-needs-half.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Nature Needs Half",
-      "description": "The four Nature Needs Half categories of Dinerstein et al. 2017 in RESOLVE's colours (`COLOR_NNH`), one legend entry per `NNH_NAME`.",
+      "description": "The four Nature Needs Half categories of Dinerstein et al. 2017 in RESOLVE's colours (`COLOR_NNH`), one legend entry per `NNH_NAME`. 'N/A' is the Rock and Ice row, which was not assessed.",
       "roles": [
         "style"
       ],
-      "file:size": 1358,
-      "file:checksum": "12208fda55efb435ec6693ff53ed8662d745a5d0e69b51b63d7383bc29bf1b0ac084"
+      "file:size": 1413,
+      "file:checksum": "1220ced2fc4ac21bc66729d74b82f3f120d0d0a3952df84cd74b68b26426edaa5444"
     },
     "code-table-biomes": {
       "href": "./biomes.parquet",
@@ -291,7 +291,7 @@
     {
       "name": "OBJECTID",
       "type": "int32",
-      "description": "Source column. Sequential feature number from 1 to 847 in RESOLVE's file. Stored as Real in the shapefile, here INTEGER with values unchanged. Not a stable identifier across releases; use `ECO_ID`."
+      "description": "Source column. Sequential feature number in RESOLVE's file. Stored as Real in the shapefile, here INTEGER with values unchanged. Not a stable identifier across releases; use `ECO_ID`."
     },
     {
       "name": "ECO_NAME",
@@ -316,7 +316,7 @@
     {
       "name": "ECO_BIOME_",
       "type": "string",
-      "description": "Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Seven Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (the catalog guide, ../AGENTS.md, has the query)."
+      "description": "Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Some Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (the catalog guide, ../AGENTS.md, has the query)."
     },
     {
       "name": "NNH",

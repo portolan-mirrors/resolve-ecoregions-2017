@@ -3,7 +3,7 @@
   "name": "RESOLVE Ecoregions 2017: Nature Needs Half",
   "metadata": {
     "portolan:collection": "ecoregions",
-    "description": "The four Nature Needs Half categories of Dinerstein et al. 2017 in RESOLVE's colours (`COLOR_NNH`), one legend entry per `NNH_NAME`."
+    "description": "The four Nature Needs Half categories of Dinerstein et al. 2017 in RESOLVE's colours (`COLOR_NNH`), one legend entry per `NNH_NAME`. 'N/A' is the Rock and Ice row, which was not assessed."
   },
   "sources": {
     "ecoregions": {

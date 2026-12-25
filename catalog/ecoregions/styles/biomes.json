@@ -3,7 +3,7 @@
   "name": "RESOLVE Ecoregions 2017: Biomes",
   "metadata": {
     "portolan:collection": "ecoregions",
-    "description": "The 14 biomes in RESOLVE's biome colours (`COLOR_BIO`), one legend entry per `BIOME_NAME`."
+    "description": "The 14 biomes in RESOLVE's biome colours (`COLOR_BIO`), one legend entry per `BIOME_NAME`. 'N/A' is the Rock and Ice row (`ECO_ID` 0), which is not an ecoregion."
   },
   "sources": {
     "ecoregions": {

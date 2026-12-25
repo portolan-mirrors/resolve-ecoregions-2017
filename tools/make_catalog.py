@@ -47,7 +47,10 @@ GEOCONNEX_L3 = ("https://storage.googleapis.com/harvest-geoconnex-us/stac/"
 CITATION = ("Dinerstein, E., D. Olson, A. Joshi, C. Vynne, N. D. Burgess, E. Wikramanayake, "
             "N. Hahn, et al. 2017. \u201cAn Ecoregion-Based Approach to Protecting Half the "
             "Terrestrial Realm.\u201d BioScience 67 (6): 534\u2013545. "
-            "https://doi.org/10.1093/biosci/bix014.")
+            "doi:10.1093/biosci/bix014.")
+# The same citation for Markdown, with the DOI as a link.
+CITATION_MD = CITATION.replace("doi:10.1093/biosci/bix014",
+                               "[doi:10.1093/biosci/bix014](https://doi.org/10.1093/biosci/bix014)")
 ATTRIBUTION = "Ecoregions 2017 \u00a9 RESOLVE, Dinerstein et al. 2017"
 TITLE = "RESOLVE Ecoregions 2017"
 CTITLE = "Terrestrial ecoregions of the world (RESOLVE Ecoregions 2017)"
@@ -70,7 +73,7 @@ PROVIDERS = [
 # Column meanings. "Attested" ones quote the paper or RESOLVE's site; the
 # rest are measured from the data (AGENTS.md has the queries).
 COLUMN_DESC = {
-    "OBJECTID": "Source column. Sequential feature number from 1 to 847 in RESOLVE's file. "
+    "OBJECTID": "Source column. Sequential feature number in RESOLVE's file. "
                 "Stored as Real in the shapefile, here INTEGER with values unchanged. Not a "
                 "stable identifier across releases; use `ECO_ID`.",
     "ECO_NAME": "Source column. Ecoregion name, unique per row. 'Rock and Ice' is the one row "
@@ -86,7 +89,7 @@ COLUMN_DESC = {
              "The paper speaks of seven realms; the data has these eight.",
     "ECO_BIOME_": "Source column. Realm and biome code: a two-letter realm prefix and the "
                   "two-digit biome number, for example `AF01`. RESOLVE publishes no code list; "
-                  "the `realms` code table gives the prefixes measured per `REALM`. Seven "
+                  "the `realms` code table gives the prefixes measured per `REALM`. Some "
                   "Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits "
                   "differ from `BIOME_NUM` (the catalog guide, ../AGENTS.md, has the "
                   "query).",
@@ -144,8 +147,9 @@ def known_issues(r: dict) -> list[str]:
         "Exclude it with `ECO_ID <> 0` when you count ecoregions.",
         "The Rock and Ice feature has `BIOME_NUM` 11, the number of Tundra. Group by "
         "`BIOME_NAME`, or exclude `ECO_ID` 0, before you aggregate by biome number.",
-        "The `ECO_BIOME_` prefix is not always the realm: seven Oceania ecoregions carry `NO` "
-        "(Neotropic), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13.",
+        "The `ECO_BIOME_` prefix is not always the realm: some Oceania ecoregions carry `NO` "
+        "(Neotropic), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13. The "
+        "[catalog guide](../AGENTS.md) has the query that lists them.",
         "Dinerstein et al. 2017 speak of seven biogeographic realms; the data has eight `REALM` "
         "values, counting Antarctica.",
         "`SHAPE_AREA` is in square degrees and `SHAPE_LENG` in degrees, not metric units. "
@@ -484,6 +488,14 @@ ORDER BY km2 DESC;
 
 {legend(r)}
 
+## Uses and limits
+
+- Dinerstein et al. 2017 made the map to assess, ecoregion by ecoregion, how far each is from having half its area protected; the Nature Needs Half columns are that assessment.
+- It suits global and regional summaries by ecoregion, biome or realm, such as the area query above, and joins on `ECO_ID` to other products built on it, such as the [Earth Engine copy]({eco.GEE_URL}).
+- Do not read `NNH` as today's protection status: it is the 2017 assessment.
+- Do not use the PMTiles for analysis: tiles are simplified for display. Query the GeoParquet.
+- Do not count or average over the 'Rock and Ice' row (`ECO_ID` 0); it is not an ecoregion.
+
 ## Known limitations
 
 {known}
@@ -496,7 +508,7 @@ ORDER BY km2 DESC;
 
 ## Citation
 
-{CITATION}
+{CITATION_MD}
 """
 
 
@@ -543,7 +555,7 @@ License: [CC BY 4.0]({eco.LICENSE_URL}), as RESOLVE states on the [Ecoregions 20
 
 {desc}
 
-Ecoregions 2017 is the standard global frame of terrestrial ecoregions and biomes. Dinerstein et al. 2017 use it to measure, for each ecoregion, how far it is from having half its area protected. The Earth Engine catalog carries the same dataset as [RESOLVE/ECOREGIONS/2017]({eco.GEE_URL}). For finer US ecoregions, see the US EPA Level III Ecoregions in the [Geoconnex catalog]({GEOCONNEX_L3}).
+Dinerstein et al. 2017 built Ecoregions 2017 to measure, for each ecoregion, how far it is from having half its area protected. The Earth Engine catalog carries the same dataset as [RESOLVE/ECOREGIONS/2017]({eco.GEE_URL}). For finer US ecoregions, see the US EPA Level III Ecoregions in the [Geoconnex catalog]({GEOCONNEX_L3}).
 
 ## Collections
 
@@ -561,7 +573,7 @@ The collection has one GeoParquet file with every attribute, a PMTiles file for 
 
 ## Citation
 
-{CITATION}
+{CITATION_MD}
 """)
 
 

@@ -71,11 +71,13 @@ STYLES = [
     {"id": "biomes", "title": "Biomes", "color_column": "COLOR_BIO",
      "label_column": "BIOME_NAME", "default": False,
      "description": "The 14 biomes in RESOLVE's biome colours (`COLOR_BIO`), one legend entry "
-                    "per `BIOME_NAME`."},
+                    "per `BIOME_NAME`. 'N/A' is the Rock and Ice row (`ECO_ID` 0), which is not an "
+                    "ecoregion."},
     {"id": "nature-needs-half", "title": "Nature Needs Half", "color_column": "COLOR_NNH",
      "label_column": "NNH_NAME", "default": False,
      "description": "The four Nature Needs Half categories of Dinerstein et al. 2017 in "
-                    "RESOLVE's colours (`COLOR_NNH`), one legend entry per `NNH_NAME`."},
+                    "RESOLVE's colours (`COLOR_NNH`), one legend entry per `NNH_NAME`. 'N/A' is the "
+                    "Rock and Ice row, which was not assessed."},
 ]
 
 # Rows per GeoParquet row group (tools/build_data.py).
