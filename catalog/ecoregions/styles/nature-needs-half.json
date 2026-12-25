@@ -1,0 +1,55 @@
+{
+  "version": 8,
+  "name": "RESOLVE Ecoregions 2017: Nature Needs Half",
+  "metadata": {
+    "portolan:collection": "ecoregions",
+    "description": "The four Nature Needs Half categories of Dinerstein et al. 2017 in RESOLVE's colours (`COLOR_NNH`), one legend entry per `NNH_NAME`."
+  },
+  "sources": {
+    "ecoregions": {
+      "type": "vector",
+      "url": "pmtiles://../ecoregions.pmtiles",
+      "attribution": "Ecoregions 2017 © RESOLVE, Dinerstein et al. 2017, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "nature-needs-half",
+      "type": "fill",
+      "source": "ecoregions",
+      "source-layer": "ecoregions",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "NNH_NAME"
+          ],
+          "Half Protected",
+          "#257339",
+          "N/A",
+          "#E2E2E0",
+          "Nature Could Reach Half Protected",
+          "#7BC141",
+          "Nature Could Recover",
+          "#F9A91B",
+          "Nature Imperiled",
+          "#EE1E23",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.9
+      }
+    },
+    {
+      "id": "nature-needs-half-outline",
+      "type": "line",
+      "source": "ecoregions",
+      "source-layer": "ecoregions",
+      "minzoom": 3,
+      "paint": {
+        "line-color": "rgba(40,40,40,0.4)",
+        "line-width": 0.4
+      }
+    }
+  ]
+}

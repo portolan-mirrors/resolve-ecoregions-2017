@@ -1,0 +1,75 @@
+{
+  "version": 8,
+  "name": "RESOLVE Ecoregions 2017: Biomes",
+  "metadata": {
+    "portolan:collection": "ecoregions",
+    "description": "The 14 biomes in RESOLVE's biome colours (`COLOR_BIO`), one legend entry per `BIOME_NAME`."
+  },
+  "sources": {
+    "ecoregions": {
+      "type": "vector",
+      "url": "pmtiles://../ecoregions.pmtiles",
+      "attribution": "Ecoregions 2017 © RESOLVE, Dinerstein et al. 2017, CC BY 4.0"
+    }
+  },
+  "layers": [
+    {
+      "id": "biomes",
+      "type": "fill",
+      "source": "ecoregions",
+      "source-layer": "ecoregions",
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "BIOME_NAME"
+          ],
+          "Boreal Forests/Taiga",
+          "#7AB6F5",
+          "Deserts & Xeric Shrublands",
+          "#CC6767",
+          "Flooded Grasslands & Savannas",
+          "#BEE7FF",
+          "Mangroves",
+          "#FE01C4",
+          "Mediterranean Forests, Woodlands & Scrub",
+          "#FE0000",
+          "Montane Grasslands & Shrublands",
+          "#D6C39D",
+          "N/A",
+          "#FFEAAF",
+          "Temperate Broadleaf & Mixed Forests",
+          "#00734C",
+          "Temperate Conifer Forests",
+          "#458970",
+          "Temperate Grasslands, Savannas & Shrublands",
+          "#FEFF73",
+          "Tropical & Subtropical Coniferous Forests",
+          "#88CE66",
+          "Tropical & Subtropical Dry Broadleaf Forests",
+          "#CCCD65",
+          "Tropical & Subtropical Grasslands, Savannas & Shrublands",
+          "#FEAA01",
+          "Tropical & Subtropical Moist Broadleaf Forests",
+          "#38A700",
+          "Tundra",
+          "#9ED7C2",
+          "#cccccc"
+        ],
+        "fill-opacity": 0.9
+      }
+    },
+    {
+      "id": "biomes-outline",
+      "type": "line",
+      "source": "ecoregions",
+      "source-layer": "ecoregions",
+      "minzoom": 3,
+      "paint": {
+        "line-color": "rgba(40,40,40,0.4)",
+        "line-width": 0.4
+      }
+    }
+  ]
+}

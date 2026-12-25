@@ -1,0 +1,323 @@
+{
+ "ecoregions": {
+  "rows": 847,
+  "ecoregions": 846,
+  "invalid_polygons_repaired": 69,
+  "row_hash": "7716955004332640003028:847",
+  "bbox": [
+   -179.999989,
+   -89.891973,
+   180.0,
+   83.623125
+  ],
+  "columns": [
+   [
+    "OBJECTID",
+    "INTEGER"
+   ],
+   [
+    "ECO_NAME",
+    "VARCHAR"
+   ],
+   [
+    "BIOME_NUM",
+    "INTEGER"
+   ],
+   [
+    "BIOME_NAME",
+    "VARCHAR"
+   ],
+   [
+    "REALM",
+    "VARCHAR"
+   ],
+   [
+    "ECO_BIOME_",
+    "VARCHAR"
+   ],
+   [
+    "NNH",
+    "BIGINT"
+   ],
+   [
+    "ECO_ID",
+    "BIGINT"
+   ],
+   [
+    "SHAPE_LENG",
+    "DOUBLE"
+   ],
+   [
+    "SHAPE_AREA",
+    "DOUBLE"
+   ],
+   [
+    "NNH_NAME",
+    "VARCHAR"
+   ],
+   [
+    "COLOR",
+    "VARCHAR"
+   ],
+   [
+    "COLOR_BIO",
+    "VARCHAR"
+   ],
+   [
+    "COLOR_NNH",
+    "VARCHAR"
+   ],
+   [
+    "LICENSE",
+    "VARCHAR"
+   ],
+   [
+    "area_km2",
+    "DOUBLE"
+   ],
+   [
+    "geometry",
+    "GEOMETRY('OGC:CRS84')"
+   ],
+   [
+    "bbox",
+    "STRUCT(xmin DOUBLE, ymin DOUBLE, xmax DOUBLE, ymax DOUBLE)"
+   ]
+  ],
+  "n_colors": 538,
+  "profiles": {
+   "BIOME_NAME": [
+    [
+     "Boreal Forests/Taiga",
+     "#7AB6F5",
+     26
+    ],
+    [
+     "Deserts & Xeric Shrublands",
+     "#CC6767",
+     102
+    ],
+    [
+     "Flooded Grasslands & Savannas",
+     "#BEE7FF",
+     25
+    ],
+    [
+     "Mangroves",
+     "#FE01C4",
+     19
+    ],
+    [
+     "Mediterranean Forests, Woodlands & Scrub",
+     "#FE0000",
+     40
+    ],
+    [
+     "Montane Grasslands & Shrublands",
+     "#D6C39D",
+     46
+    ],
+    [
+     "N/A",
+     "#FFEAAF",
+     1
+    ],
+    [
+     "Temperate Broadleaf & Mixed Forests",
+     "#00734C",
+     83
+    ],
+    [
+     "Temperate Conifer Forests",
+     "#458970",
+     47
+    ],
+    [
+     "Temperate Grasslands, Savannas & Shrublands",
+     "#FEFF73",
+     48
+    ],
+    [
+     "Tropical & Subtropical Coniferous Forests",
+     "#88CE66",
+     15
+    ],
+    [
+     "Tropical & Subtropical Dry Broadleaf Forests",
+     "#CCCD65",
+     56
+    ],
+    [
+     "Tropical & Subtropical Grasslands, Savannas & Shrublands",
+     "#FEAA01",
+     58
+    ],
+    [
+     "Tropical & Subtropical Moist Broadleaf Forests",
+     "#38A700",
+     230
+    ],
+    [
+     "Tundra",
+     "#9ED7C2",
+     51
+    ]
+   ],
+   "NNH_NAME": [
+    [
+     "Half Protected",
+     "#257339",
+     98
+    ],
+    [
+     "N/A",
+     "#E2E2E0",
+     1
+    ],
+    [
+     "Nature Could Reach Half Protected",
+     "#7BC141",
+     313
+    ],
+    [
+     "Nature Could Recover",
+     "#F9A91B",
+     228
+    ],
+    [
+     "Nature Imperiled",
+     "#EE1E23",
+     207
+    ]
+   ]
+  },
+  "realm_prefixes": {
+   "AF": [
+    "Afrotropic"
+   ],
+   "NE": [
+    "Nearctic"
+   ],
+   "IN": [
+    "Indomalayan"
+   ],
+   "OC": [
+    "Oceania"
+   ],
+   "PA": [
+    "Palearctic"
+   ],
+   "AN": [
+    "Antarctica"
+   ],
+   "NO": [
+    "Neotropic",
+    "Oceania"
+   ],
+   "AU": [
+    "Australasia"
+   ]
+  },
+  "code_tables": {
+   "biomes": {
+    "rows": 15,
+    "columns": [
+     [
+      "BIOME_NUM",
+      "INTEGER"
+     ],
+     [
+      "BIOME_NAME",
+      "VARCHAR"
+     ],
+     [
+      "COLOR_BIO",
+      "VARCHAR"
+     ],
+     [
+      "ecoregions",
+      "BIGINT"
+     ],
+     [
+      "area_km2",
+      "DOUBLE"
+     ]
+    ]
+   },
+   "realms": {
+    "rows": 9,
+    "columns": [
+     [
+      "REALM",
+      "VARCHAR"
+     ],
+     [
+      "eco_biome_prefixes",
+      "VARCHAR[]"
+     ],
+     [
+      "ecoregions",
+      "BIGINT"
+     ],
+     [
+      "area_km2",
+      "DOUBLE"
+     ]
+    ]
+   },
+   "nnh": {
+    "rows": 5,
+    "columns": [
+     [
+      "NNH",
+      "BIGINT"
+     ],
+     [
+      "NNH_NAME",
+      "VARCHAR"
+     ],
+     [
+      "COLOR_NNH",
+      "VARCHAR"
+     ],
+     [
+      "definition",
+      "VARCHAR"
+     ],
+     [
+      "ecoregions",
+      "BIGINT"
+     ],
+     [
+      "area_km2",
+      "DOUBLE"
+     ]
+    ]
+   }
+  },
+  "tile_columns": [
+   "OBJECTID",
+   "ECO_NAME",
+   "BIOME_NUM",
+   "BIOME_NAME",
+   "REALM",
+   "ECO_BIOME_",
+   "NNH",
+   "ECO_ID",
+   "SHAPE_LENG",
+   "SHAPE_AREA",
+   "NNH_NAME",
+   "COLOR",
+   "COLOR_BIO",
+   "COLOR_NNH",
+   "LICENSE",
+   "area_km2"
+  ]
+ },
+ "_source": {
+  "zip": "Ecoregions2017.zip",
+  "zip_sha256": "be36d6209e443038d02e309f0447c6e7f2a62f5fe60c605ffe90d064952f2a60",
+  "zip_md5": "5d568e0d7b25602a12bba18baf0b03ba",
+  "zip_size": 149248653
+ }
+}

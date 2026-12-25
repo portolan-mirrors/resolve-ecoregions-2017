@@ -1,0 +1,15 @@
+{
+ "zip": {
+  "url": "https://storage.googleapis.com/teow2016/Ecoregions2017.zip",
+  "etag": "5d568e0d7b25602a12bba18baf0b03ba",
+  "last_modified": "2019-05-07T00:52:59Z",
+  "content_length": 149248653
+ },
+ "landing_zip_links": [
+  "https://storage.googleapis.com/teow2016/Ecoregions2017.zip"
+ ],
+ "landing_states_cc_by_4": true,
+ "checked": "2026-12-25T03:49:46Z",
+ "synced": "2026-12-25T03:49:46Z",
+ "data_synced": "2026-12-25T03:49:46Z"
+}

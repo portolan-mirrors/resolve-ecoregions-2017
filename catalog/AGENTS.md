@@ -1,37 +1,62 @@
-# AGENTS.md — Example Catalog
+# AGENTS.md: RESOLVE Ecoregions 2017
 
-Guidance for AI agents and automated clients working with this catalog.
+Every claim here is quoted from [Dinerstein et al. 2017](https://doi.org/10.1093/biosci/bix014) or the [RESOLVE Ecoregions 2017 site](https://ecoregions.appspot.com/), or measured from the data with the query beside it.
 
-**One rule survives every edit to this file.** Every claim here is either quoted
-from a source or measured from the data. If you cannot point at where a fact
-came from, it does not belong in this file. An agent acting on an invented join
-key or an invented column name produces a confident wrong answer, and nothing
-downstream catches it.
+Root: `https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/catalog.json`.
 
 ## What this catalog holds
 
-TODO(setup): the collections, and what each one covers. Name the public root
-URL so a client that arrived here by another route can orient itself.
+One collection, [ecoregions](ecoregions/AGENTS.md): RESOLVE's Ecoregions 2017 shapefile as one GeoParquet file, one row per ecoregion, with every source attribute and a geodesic `area_km2`. It also has a PMTiles file for maps, three styles and three code tables (`biomes`, `realms`, `nnh`).
 
-## How to read it
-
-TODO(setup): one worked query per format you publish, each one run against the
-published files before it was written down.
+| File | One row per | Key |
+|---|---|---|
+| `ecoregions/ecoregions.parquet` | ecoregion, plus one 'Rock and Ice' row | `ECO_ID` (unique) |
+| `ecoregions/biomes.parquet` | `BIOME_NUM`, `BIOME_NAME` pair | `BIOME_NAME` |
+| `ecoregions/realms.parquet` | `REALM` | `REALM` |
+| `ecoregions/nnh.parquet` | Nature Needs Half category | `NNH` |
 
 ## Join keys
 
-TODO(setup): the columns that join collections to each other, and their types.
-State which side is unique. If no two collections join, say that instead.
+`ECO_ID` (BIGINT) is RESOLVE's ecoregion identifier and is unique. It is the key that other products built on Ecoregions 2017 carry, such as the [Earth Engine copy](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017). Join the code tables on `BIOME_NAME`, `REALM` or `NNH`. `BIOME_NUM` is not unique in `biomes.parquet`: 11 is both Tundra and the Rock and Ice row.
 
 ## Quirks that produce silently wrong answers
 
-TODO(setup): the traps. A projection that is not WGS84, so lengths come out in
-feet. A column whose name differs from the one the source documentation uses. A
-category field with inconsistent casing. A geometry column that GDAL names
-`geometry_bbox` where the query you copied says `bbox`. These are the entries
-that earn this file, so write them as you find them.
+- **847 rows, 846 ecoregions.** One row is 'Rock and Ice' (`ECO_ID` 0), with 'N/A' for biome, realm and Nature Needs Half. It is the largest polygon by area, so leaving it in a sum or an average distorts the result. Exclude it with `WHERE ECO_ID <> 0`. This returns 846:
+
+```sql
+SELECT count(*) AS ecoregions
+FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet')
+WHERE ECO_ID <> 0;
+```
+
+- **`SHAPE_AREA` is in square degrees.** RESOLVE does not document it. One square degree is about 12,400 km2 at the equator and less toward the poles, which this shows. Use `area_km2`:
+
+```sql
+SELECT round((bbox.ymin + bbox.ymax) / 2, -1) AS latitude_band,
+       round(median(area_km2 / SHAPE_AREA)) AS km2_per_shape_area_unit
+FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet')
+WHERE ECO_ID <> 0
+GROUP BY ALL ORDER BY latitude_band;
+```
+
+- **The `ECO_BIOME_` prefix is not always the realm.** Seven Oceania ecoregions carry the Neotropic prefix `NO`, and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13. Use `REALM` and `BIOME_NAME`, not the code:
+
+```sql
+SELECT ECO_NAME, REALM, ECO_BIOME_, BIOME_NUM
+FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet')
+WHERE ECO_ID <> 0
+  AND (TRY_CAST(right(ECO_BIOME_, 2) AS INTEGER) <> BIOME_NUM
+       OR (left(ECO_BIOME_, 2) = 'NO' AND REALM <> 'Neotropic'))
+ORDER BY ECO_NAME;
+```
+
+- **Eight realms, not seven.** The paper refers to "the seven biogeographical realms"; `REALM` has eight values, counting Antarctica.
+- **`COLOR` is not unique.** Several ecoregions share a display colour, so do not use it as a key.
+
+## CRS
+
+All geometry is OGC:CRS84 (longitude, latitude in degrees), as in RESOLVE's shapefile. The GeoParquet has a `bbox` covering column; filter on it before a spatial predicate to skip row groups.
 
 ## Structure
 
-Assets and structural links resolve relative to the object that carries them.
-Catalogs here carry no `self` link, so a client tracks its own location.
+The collection has its GeoParquet (`data` asset), the PMTiles file (`pmtiles` link and asset), three styles under `styles/`, the code tables (`metadata` assets), a thumbnail, and a `source` asset that links RESOLVE's zip. Assets and structural links resolve relative to the object that carries them. Column descriptions are in the collection's `table:columns`.

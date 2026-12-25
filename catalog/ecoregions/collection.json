@@ -1,0 +1,382 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "id": "ecoregions",
+  "title": "Terrestrial ecoregions of the world (RESOLVE Ecoregions 2017)",
+  "description": "The 846 terrestrial ecoregions of the world in 14 biomes and 8 realms, with the Nature Needs Half category of each, from [RESOLVE's Ecoregions 2017](https://ecoregions.appspot.com/) map ([Dinerstein et al. 2017](https://doi.org/10.1093/biosci/bix014)). GeoParquet with every attribute of RESOLVE's shapefile and a geodesic `area_km2`, a PMTiles copy for maps, styles in RESOLVE's own ecoregion, biome and Nature Needs Half colours, and decoded code tables. Read the [agent guide](AGENTS.md) before you query: one row is 'Rock and Ice', not an ecoregion.",
+  "license": "CC-BY-4.0",
+  "keywords": [
+    "ecoregions",
+    "biomes",
+    "biogeographic realms",
+    "Nature Needs Half",
+    "biodiversity",
+    "conservation",
+    "30x30",
+    "RESOLVE",
+    "global",
+    "license:open"
+  ],
+  "providers": [
+    {
+      "name": "RESOLVE",
+      "description": "Produced the Ecoregions 2017 map with the authors of Dinerstein et al. 2017 and publishes the shapefile from its Ecoregions 2017 site.",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://ecoregions.appspot.com/"
+    },
+    {
+      "name": "Portolan Mirrors",
+      "description": "Converts RESOLVE's shapefile to GeoParquet and PMTiles, writes the documentation, code tables and map styles, and hosts the mirror on Source Cooperative. Attribute values are copied unchanged; see the processing notes.",
+      "roles": [
+        "processor",
+        "host"
+      ],
+      "url": "https://github.com/portolan-mirrors/resolve-ecoregions-2017",
+      "email": "nissim@radiant.earth"
+    }
+  ],
+  "attribution": "Ecoregions 2017 © RESOLVE, Dinerstein et al. 2017",
+  "sci:doi": "10.1093/biosci/bix014",
+  "sci:citation": "Dinerstein, E., D. Olson, A. Joshi, C. Vynne, N. D. Burgess, E. Wikramanayake, N. Hahn, et al. 2017. “An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm.” BioScience 67 (6): 534–545. https://doi.org/10.1093/biosci/bix014.",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -179.999989,
+          -89.891973,
+          180.0,
+          83.623125
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2017-01-01T00:00:00Z",
+          "2017-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T03:49:46Z",
+  "resolve:source_updated": "2019-05-07T00:52:59Z",
+  "assets": {
+    "data": {
+      "href": "./ecoregions.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Ecoregions 2017, GeoParquet (all attributes, full-resolution polygons)",
+      "description": "Every attribute of RESOLVE's shapefile plus `area_km2`, one row per ecoregion. Hilbert-ordered, with a bbox covering column.",
+      "roles": [
+        "data"
+      ],
+      "file:size": 161318267,
+      "file:checksum": "1220611f68c6767aa907002a1a786e8c4518e3f926daead376f73839c5e2df376b8a",
+      "table:primary_geometry": "geometry",
+      "table:row_count": 847
+    },
+    "pmtiles": {
+      "href": "./ecoregions.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Ecoregions 2017, PMTiles (layer: ecoregions; every attribute)",
+      "description": "Vector tiles, zoom 0 to 9, for the styles below. Polygons are simplified for display; query the GeoParquet for full detail.",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 66112530,
+      "file:checksum": "122081a1ad025748a6e050861deb1786a98820c66ab52c150004bbc66e8feb812ab5",
+      "pmtiles:layers": [
+        "ecoregions"
+      ]
+    },
+    "style-ecoregions": {
+      "href": "./styles/ecoregions.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Ecoregions (RESOLVE colours)",
+      "description": "Each ecoregion in its own RESOLVE colour from the `COLOR` column, as on the Ecoregions 2017 map. the 847 features share 538 colours, so this style has no legend; hover a polygon or query `ECO_NAME`.",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "file:size": 1160,
+      "file:checksum": "12205959ef9e0e74e15e7e5ed830ffd5944ab7412db063f3eb2ac5a68b8d24ca13f1"
+    },
+    "style-biomes": {
+      "href": "./styles/biomes.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Biomes",
+      "description": "The 14 biomes in RESOLVE's biome colours (`COLOR_BIO`), one legend entry per `BIOME_NAME`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 2003,
+      "file:checksum": "122040e87560d0920e3390c6aa2c01e8efe244fb425ea4b9f2eddc262471005f547b"
+    },
+    "style-nature-needs-half": {
+      "href": "./styles/nature-needs-half.json",
+      "type": "application/vnd.mapbox.style+json",
+      "title": "Nature Needs Half",
+      "description": "The four Nature Needs Half categories of Dinerstein et al. 2017 in RESOLVE's colours (`COLOR_NNH`), one legend entry per `NNH_NAME`.",
+      "roles": [
+        "style"
+      ],
+      "file:size": 1358,
+      "file:checksum": "12208fda55efb435ec6693ff53ed8662d745a5d0e69b51b63d7383bc29bf1b0ac084"
+    },
+    "code-table-biomes": {
+      "href": "./biomes.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Biome code table (Parquet)",
+      "description": "One row per `BIOME_NUM` and `BIOME_NAME` pair in the data, with RESOLVE's `COLOR_BIO`, the number of rows and the summed `area_km2`. The Rock and Ice row shows as `BIOME_NUM` 11 with `BIOME_NAME` 'N/A'.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 1342,
+      "file:checksum": "12202a9a35d496d90b0276b8dca5e99ede561d42b42f60dab9a41ee1cc82314f5b72",
+      "table:row_count": 15
+    },
+    "code-table-realms": {
+      "href": "./realms.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Realm code table (Parquet)",
+      "description": "One row per `REALM`, with the `ECO_BIOME_` prefixes that occur with it, the number of rows and the summed `area_km2`. Measured from the data; RESOLVE publishes no code list.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 947,
+      "file:checksum": "1220a35cee4674f056ff8bb1f29c04054c23bebae534ccd6841bbd57904946366db5",
+      "table:row_count": 9
+    },
+    "code-table-nnh": {
+      "href": "./nnh.parquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "Nature Needs Half code table (Parquet)",
+      "description": "One row per `NNH` code, with `NNH_NAME`, `COLOR_NNH`, the category definition from Dinerstein et al. 2017, the number of rows and the summed `area_km2`.",
+      "roles": [
+        "metadata"
+      ],
+      "file:size": 1645,
+      "file:checksum": "1220808c39c4aebf9b8d0c2f32725f916a84ece4dfb0ce75adb676a0082ef0b90342",
+      "table:row_count": 5
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "title": "Ecoregions 2017 in RESOLVE's colours over a light basemap",
+      "description": "World render of the default style.",
+      "roles": [
+        "thumbnail"
+      ],
+      "file:size": 331243,
+      "file:checksum": "1220502337cfacadae861b155a45ae382d6f7cf95aa63f6ffb0ef947110be5ef8aa1"
+    },
+    "source": {
+      "href": "https://storage.googleapis.com/teow2016/Ecoregions2017.zip",
+      "type": "application/zip",
+      "title": "RESOLVE Ecoregions2017.zip (ESRI shapefile, the upstream download)",
+      "description": "The file this collection was converted from, at RESOLVE's Google Cloud Storage bucket, as linked from the Ecoregions 2017 site.",
+      "roles": [
+        "source"
+      ],
+      "file:size": 149248653,
+      "file:checksum": "1220be36d6209e443038d02e309f0447c6e7f2a62f5fe60c605ffe90d064952f2a60"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "RESOLVE Ecoregions 2017"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "RESOLVE Ecoregions 2017"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/collection.json",
+      "type": "application/json",
+      "title": "Terrestrial ecoregions of the world (RESOLVE Ecoregions 2017)"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "via",
+      "href": "https://ecoregions.appspot.com/",
+      "type": "text/html",
+      "title": "RESOLVE Ecoregions 2017 site (original source and download page)"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.1093/biosci/bix014",
+      "type": "text/html",
+      "title": "Dinerstein et al. 2017, BioScience (DOI)"
+    },
+    {
+      "rel": "related",
+      "href": "https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017",
+      "type": "text/html",
+      "title": "The same dataset in the Google Earth Engine catalog (RESOLVE/ECOREGIONS/2017)"
+    },
+    {
+      "rel": "related",
+      "href": "https://storage.googleapis.com/harvest-geoconnex-us/stac/ref-ecoregions_level3/collection.json",
+      "type": "application/json",
+      "title": "US EPA Level III Ecoregions in the Geoconnex Portolan catalog"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "./ecoregions.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Ecoregions 2017, PMTiles (layer: ecoregions)",
+      "pmtiles:layers": [
+        "ecoregions"
+      ]
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/collection.json",
+      "type": "text/html",
+      "title": "Terrestrial ecoregions of the world (RESOLVE Ecoregions 2017) in the Portolan data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/resolve-ecoregions-2017",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/resolve-ecoregions-2017/issues",
+      "type": "text/html",
+      "title": "Issue tracker"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/resolve-ecoregions-2017",
+      "type": "text/html",
+      "title": "Hosting page on Source Cooperative"
+    }
+  ],
+  "table:row_count": 847,
+  "table:columns": [
+    {
+      "name": "OBJECTID",
+      "type": "int32",
+      "description": "Source column. Sequential feature number from 1 to 847 in RESOLVE's file. Stored as Real in the shapefile, here INTEGER with values unchanged. Not a stable identifier across releases; use `ECO_ID`."
+    },
+    {
+      "name": "ECO_NAME",
+      "type": "string",
+      "description": "Source column. Ecoregion name, unique per row. 'Rock and Ice' is the one row that is not an ecoregion (`ECO_ID` 0)."
+    },
+    {
+      "name": "BIOME_NUM",
+      "type": "int32",
+      "description": "Source column. Biome number, 1 to 14, decoded by `BIOME_NAME` and the `biomes` code table. Stored as Real in the shapefile, here INTEGER. The Rock and Ice row carries 11 (Tundra's number) with `BIOME_NAME` 'N/A'; filter on `BIOME_NAME`, not on `BIOME_NUM`, to exclude it."
+    },
+    {
+      "name": "BIOME_NAME",
+      "type": "string",
+      "description": "Source column. One of the 14 terrestrial biomes of Dinerstein et al. 2017, or 'N/A' for Rock and Ice."
+    },
+    {
+      "name": "REALM",
+      "type": "string",
+      "description": "Source column. Biogeographic realm: Afrotropic, Antarctica, Australasia, Indomalayan, Nearctic, Neotropic, Oceania or Palearctic; 'N/A' for Rock and Ice. The paper speaks of seven realms; the data has these eight."
+    },
+    {
+      "name": "ECO_BIOME_",
+      "type": "string",
+      "description": "Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Seven Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (AGENTS.md has the queries)."
+    },
+    {
+      "name": "NNH",
+      "type": "int64",
+      "description": "Source column. Nature Needs Half category code, decoded by `NNH_NAME` and the `nnh` code table: 1 Half Protected, 2 Nature Could Reach Half Protected, 3 Nature Could Recover, 4 Nature Imperiled, 0 for Rock and Ice (not assessed). Thresholds are those of Dinerstein et al. 2017."
+    },
+    {
+      "name": "ECO_ID",
+      "type": "int64",
+      "description": "Source column. RESOLVE's ecoregion identifier, unique per row; 0 is Rock and Ice. The join key to other datasets built on Ecoregions 2017, such as Google Earth Engine's `RESOLVE/ECOREGIONS/2017`."
+    },
+    {
+      "name": "SHAPE_LENG",
+      "type": "float64",
+      "description": "Source column. Perimeter computed by the publisher's GIS in the shapefile's geographic coordinates, so in degrees, not metres. RESOLVE does not document it."
+    },
+    {
+      "name": "SHAPE_AREA",
+      "type": "float64",
+      "description": "Source column. Area computed by the publisher's GIS in geographic coordinates, so in square degrees. It shrinks toward the poles; use `area_km2` for areas."
+    },
+    {
+      "name": "NNH_NAME",
+      "type": "string",
+      "description": "Source column. Name of the Nature Needs Half category in `NNH`; 'N/A' for Rock and Ice."
+    },
+    {
+      "name": "COLOR",
+      "type": "string",
+      "description": "Source column. RESOLVE's display colour for the ecoregion, as `#RRGGBB`. Several ecoregions share a colour. The default map style uses it."
+    },
+    {
+      "name": "COLOR_BIO",
+      "type": "string",
+      "description": "Source column. RESOLVE's display colour for the biome, as `#RRGGBB`, one per `BIOME_NAME`. The biomes style uses it."
+    },
+    {
+      "name": "COLOR_NNH",
+      "type": "string",
+      "description": "Source column. RESOLVE's display colour for the Nature Needs Half category, as `#RRGGBB`, one per `NNH_NAME`. The nature-needs-half style uses it."
+    },
+    {
+      "name": "LICENSE",
+      "type": "string",
+      "description": "Source column. The licence RESOLVE attaches to every feature: 'CC-BY 4.0'."
+    },
+    {
+      "name": "area_km2",
+      "type": "float64",
+      "description": "Derived. Geodesic area of the polygon on the WGS 84 ellipsoid in km2, rounded to 0.1 km2 (DuckDB `ST_Area_Spheroid` on the repaired geometry). Added by this mirror; RESOLVE's own `SHAPE_AREA` is in square degrees."
+    },
+    {
+      "name": "geometry",
+      "type": "geometry",
+      "description": "Ecoregion polygon in OGC:CRS84 (longitude, latitude), as in RESOLVE's shapefile. Invalid source polygons were repaired with `ST_MakeValid`."
+    },
+    {
+      "name": "bbox",
+      "type": "struct",
+      "description": "Derived. Bounding box of `geometry` (GeoParquet 1.1 covering column)."
+    }
+  ]
+}
