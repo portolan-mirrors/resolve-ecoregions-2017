@@ -68,8 +68,8 @@ ORDER BY km2 DESC;
 - The `ECO_BIOME_` prefix is not always the realm: seven Oceania ecoregions carry `NO` (Neotropic), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13.
 - Dinerstein et al. 2017 speak of seven biogeographic realms; the data has eight `REALM` values, counting Antarctica.
 - `SHAPE_AREA` and `SHAPE_LENG` are in degrees, because the publisher computed them in geographic coordinates. RESOLVE does not document them. Use `area_km2`.
-- 69 source polygons are invalid (self-intersections). They were repaired with DuckDB `ST_MakeValid`; no feature was dropped.
-- The Nature Needs Half categories describe protection and habitat as assessed for the 2017 paper; RESOLVE has not updated them since.
+- 69 source polygons are invalid (DuckDB `ST_IsValid`). They were repaired with `ST_MakeValid`; no feature was dropped.
+- The Nature Needs Half categories describe protection and habitat as assessed for the 2017 paper, not today's protected areas.
 
 ## Provenance
 

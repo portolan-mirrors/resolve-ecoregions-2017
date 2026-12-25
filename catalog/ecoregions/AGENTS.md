@@ -5,6 +5,7 @@ Data: `https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregi
 ## What a row is
 
 One terrestrial ecoregion of RESOLVE's Ecoregions 2017 map, with its biome, its biogeographic realm and its Nature Needs Half category, plus one 'Rock and Ice' row (`ECO_ID` 0) that is not an ecoregion. Dinerstein et al. 2017 analyse "all 846 terrestrial ecoregions" in "the Earth's 14 terrestrial biomes". `ECO_ID` and `ECO_NAME` are unique.
+<!-- SELECT 1 WHERE (SELECT count(DISTINCT ECO_ID) <> count(*) OR count(DISTINCT ECO_NAME) <> count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet')) -->
 
 ## Columns that need decoding
 
@@ -26,6 +27,9 @@ ORDER BY km2 DESC;
 ```
 
 Ecoregions per Nature Needs Half category, with the definition from the code table. The counts match the paper: 98 Half Protected, 313 Nature Could Reach Half, 228 Nature Could Recover and 207 Nature Imperiled.
+<!-- SELECT p.NNH FROM (VALUES (1, 98), (2, 313), (3, 228), (4, 207)) p(NNH, n)
+     LEFT JOIN (SELECT NNH, count(*) AS n FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet') WHERE ECO_ID <> 0 GROUP BY NNH) d USING (NNH)
+     WHERE d.n IS DISTINCT FROM p.n -->
 
 ```sql
 SELECT n.NNH, n.NNH_NAME, count(*) AS ecoregions, n.definition
@@ -48,7 +52,7 @@ WHERE bbox.xmin <= 36.82 AND bbox.xmax >= 36.82 AND bbox.ymin <= -1.29 AND bbox.
 ## Quirks
 
 - The Rock and Ice row has `BIOME_NUM` 11, which is also Tundra's number, and `BIOME_NAME` 'N/A'. Group by `BIOME_NAME`, or exclude `ECO_ID` 0, before you aggregate by biome.
-- 69 source polygons were invalid and were repaired with `ST_MakeValid`; no row was dropped. The collection README's provenance section has the details.
+- Some source polygons were invalid and were repaired with `ST_MakeValid`; no row was dropped. The collection README's provenance section gives the count.
 - The geometry is the full-resolution shapefile geometry and makes up nearly all of the file (`file:size` of the `data` asset in [collection.json](collection.json)). To list or join attributes, select the columns you need and leave out `geometry`.
 
 ## Provenance

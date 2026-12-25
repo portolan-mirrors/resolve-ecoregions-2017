@@ -134,23 +134,25 @@ CODE_TABLES = {
 TYPE_MAP = {"VARCHAR": "string", "BIGINT": "int64", "INTEGER": "int32", "DOUBLE": "float64",
             "BLOB": "binary", "GEOMETRY": "geometry", "VARCHAR[]": "array"}
 
-KNOWN_ISSUES = [
-    "The shapefile has 847 features: the 846 ecoregions of Dinerstein et al. 2017 and one "
-    "'Rock and Ice' feature (`ECO_ID` 0) with 'N/A' for biome, realm and Nature Needs Half. "
-    "Exclude it with `ECO_ID <> 0` when you count ecoregions.",
-    "The Rock and Ice feature has `BIOME_NUM` 11, the number of Tundra. Group by "
-    "`BIOME_NAME`, or exclude `ECO_ID` 0, before you aggregate by biome number.",
-    "The `ECO_BIOME_` prefix is not always the realm: seven Oceania ecoregions carry `NO` "
-    "(Neotropic), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13.",
-    "Dinerstein et al. 2017 speak of seven biogeographic realms; the data has eight `REALM` "
-    "values, counting Antarctica.",
-    "`SHAPE_AREA` and `SHAPE_LENG` are in degrees, because the publisher computed them in "
-    "geographic coordinates. RESOLVE does not document them. Use `area_km2`.",
-    "69 source polygons are invalid (self-intersections). They were repaired with DuckDB "
-    "`ST_MakeValid`; no feature was dropped.",
-    "The Nature Needs Half categories describe protection and habitat as assessed for the "
-    "2017 paper; RESOLVE has not updated them since.",
-]
+def known_issues(r: dict) -> list[str]:
+    return [
+        f"The shapefile has {r['rows']} features: the {r['ecoregions']} ecoregions of "
+        "Dinerstein et al. 2017 and one "
+        "'Rock and Ice' feature (`ECO_ID` 0) with 'N/A' for biome, realm and Nature Needs Half. "
+        "Exclude it with `ECO_ID <> 0` when you count ecoregions.",
+        "The Rock and Ice feature has `BIOME_NUM` 11, the number of Tundra. Group by "
+        "`BIOME_NAME`, or exclude `ECO_ID` 0, before you aggregate by biome number.",
+        "The `ECO_BIOME_` prefix is not always the realm: seven Oceania ecoregions carry `NO` "
+        "(Neotropic), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13.",
+        "Dinerstein et al. 2017 speak of seven biogeographic realms; the data has eight `REALM` "
+        "values, counting Antarctica.",
+        "`SHAPE_AREA` and `SHAPE_LENG` are in degrees, because the publisher computed them in "
+        "geographic coordinates. RESOLVE does not document them. Use `area_km2`.",
+        f"{r['invalid_polygons_repaired']} source polygons are invalid (DuckDB `ST_IsValid`). "
+        "They were repaired with `ST_MakeValid`; no feature was dropped.",
+        "The Nature Needs Half categories describe protection and habitat as assessed for the "
+        "2017 paper, not today's protected areas.",
+    ]
 
 
 def multihash(path: Path) -> str:
@@ -252,7 +254,8 @@ def processing_notes(r: dict, src: dict) -> str:
 
 
 def collection_description(r: dict) -> str:
-    return (f"The {r['ecoregions']} terrestrial ecoregions of the world in 14 biomes and 8 "
+    return (f"The {r['ecoregions']} terrestrial ecoregions of the world in "
+            f"{eco.EXPECTED['biomes']} biomes and {eco.EXPECTED['realms']} "
             "realms, with the Nature Needs Half category of each, from "
             f"[RESOLVE's Ecoregions 2017]({eco.LANDING}) map "
             f"([Dinerstein et al. 2017]({eco.PAPER_DOI})). GeoParquet with every attribute "
@@ -432,7 +435,7 @@ def collection_readme(coll: dict, rep: dict, up: dict) -> str:
     r = rep[cid]
     url = f"{PUBLIC}/{cid}/collection.json"
     data_url = f"{PUBLIC}/{cid}/{cid}.parquet"
-    known = "\n".join(f"- {k}" for k in KNOWN_ISSUES)
+    known = "\n".join(f"- {k}" for k in known_issues(r))
     cols = "\n".join(f"| `{c['name']}` | {c['type']} | {c['description']} |"
                      for c in coll["table:columns"])
     tables = "\n".join(f"| [`{n}.parquet`]({PUBLIC}/{cid}/{n}.parquet) | {d} |"
@@ -493,14 +496,17 @@ ORDER BY km2 DESC;
 """
 
 
-def root(coll: dict, up: dict) -> None:
+def root(coll: dict, rep: dict, up: dict) -> None:
     url = f"{PUBLIC}/catalog.json"
-    desc = ("Mirror of [RESOLVE's Ecoregions 2017]({landing}), the 846 terrestrial ecoregions "
-            "of the world in 14 biomes and 8 realms with their Nature Needs Half categories "
+    desc = ("Mirror of [RESOLVE's Ecoregions 2017]({landing}), the {n} terrestrial ecoregions "
+            "of the world in {b} biomes and {rl} realms with their Nature Needs Half categories "
             "([Dinerstein et al. 2017]({doi})), as GeoParquet with PMTiles map tiles, styles "
             "in RESOLVE's colours and decoded code tables. Converted from RESOLVE's shapefile "
             "with attribute values unchanged, under CC BY 4.0. Start with the "
-            "[agent guide](AGENTS.md).").format(landing=eco.LANDING, doi=eco.PAPER_DOI)
+            "[agent guide](AGENTS.md).").format(landing=eco.LANDING, doi=eco.PAPER_DOI,
+                                                n=rep[eco.CID]["ecoregions"],
+                                                b=eco.EXPECTED["biomes"],
+                                                rl=eco.EXPECTED["realms"])
     links = [
         {"rel": "root", "href": "./catalog.json", "type": "application/json", "title": TITLE},
         {"rel": "self", "href": url, "type": "application/json", "title": TITLE},
@@ -568,7 +574,7 @@ def main() -> None:
     rep = json.loads((ROOT / "tools" / "build_report.json").read_text())
     up = json.loads((ROOT / "tools" / "upstream.json").read_text())
     coll = build_collection(rep, up, args.data_dir.resolve() if args.data_dir else None, archives)
-    root(coll, up)
+    root(coll, rep, up)
     print("catalog written")
 
 

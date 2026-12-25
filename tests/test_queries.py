@@ -5,6 +5,10 @@ The queries read the published URLs. Set QUERY_DATA_DIR to a local build
 (for example ../resolve-ecoregions-2017-work/publish) to run them against local files
 before publishing; the public base URL is then rewritten to that directory.
 
+Claim checks: an HTML comment that holds a SELECT or WITH query sits beside
+a data claim and returns the rows that contradict it. Any row fails the check
+(the git-backed-catalog skill's documented claim checks).
+
 Marker before a fence, on its own line:
     <!-- query: no-rows -->   the query may return no rows
 Some docs also make claims of the form "this returns 0"; a block whose
@@ -25,6 +29,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = "https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/"
 FENCE = re.compile(r"```sql\n(.*?)```", re.S)
+CLAIM = re.compile(r"<!--(.*?)-->", re.S)
+CLAIM_SQL = re.compile(r"^\s*(SELECT|WITH)\b", re.I)
 
 try:
     import duckdb
@@ -39,6 +45,13 @@ def blocks():
         for m in FENCE.finditer(text):
             before = text[:m.start()].rstrip().splitlines()[-1:] or [""]
             yield md.relative_to(ROOT), m.group(1), before[0]
+
+
+def claims():
+    for md in sorted((ROOT / "catalog").rglob("*.md")):
+        for m in CLAIM.finditer(md.read_text()):
+            if CLAIM_SQL.match(m.group(1)):
+                yield md.relative_to(ROOT), m.group(1).strip()
 
 
 def main() -> int:
@@ -77,7 +90,23 @@ def main() -> int:
             failures += 1
             continue
         print(f"ok    {path}: {len(rows)} row(s), first {rows[0] if rows else None}")
-    print(f"{n} queries, {failures} failed")
+    n_claims = 0
+    for path, sql in claims():
+        n_claims += 1
+        if local:
+            sql = sql.replace(PUBLIC, str(Path(local).resolve()) + "/")
+        try:
+            rows = con.execute(sql).fetchall()
+        except Exception as exc:  # noqa: BLE001
+            print(f"FAIL  {path}: claim check errored: {exc}".splitlines()[0])
+            failures += 1
+            continue
+        if rows:
+            print(f"FAIL  {path}: claim check returned {len(rows)} contradicting row(s)\n{sql}")
+            failures += 1
+        else:
+            print(f"ok    {path}: claim holds")
+    print(f"{n} queries, {n_claims} claim checks, {failures} failed")
     return 1 if failures else 0
 
 

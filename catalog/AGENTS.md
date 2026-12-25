@@ -17,11 +17,14 @@ One collection, [ecoregions](ecoregions/AGENTS.md): RESOLVE's Ecoregions 2017 sh
 
 ## Join keys
 
-`ECO_ID` (BIGINT) is RESOLVE's ecoregion identifier and is unique. It is the key that other products built on Ecoregions 2017 carry, such as the [Earth Engine copy](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017). Join the code tables on `BIOME_NAME`, `REALM` or `NNH`. `BIOME_NUM` is not unique in `biomes.parquet`: 11 is both Tundra and the Rock and Ice row.
+`ECO_ID` (BIGINT) is RESOLVE's ecoregion identifier and is unique.
+<!-- SELECT ECO_ID FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet') GROUP BY ECO_ID HAVING count(*) > 1 --> It is the key that other products built on Ecoregions 2017 carry, such as the [Earth Engine copy](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017). Join the code tables on `BIOME_NAME`, `REALM` or `NNH`. `BIOME_NUM` is not unique in `biomes.parquet`: 11 is both Tundra and the Rock and Ice row.
+<!-- SELECT 1 WHERE (SELECT list_sort(list(BIOME_NAME)) FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/biomes.parquet') WHERE BIOME_NUM = 11) <> ['N/A', 'Tundra'] -->
 
 ## Quirks that produce silently wrong answers
 
-- **847 rows, 846 ecoregions.** One row is 'Rock and Ice' (`ECO_ID` 0), with 'N/A' for biome, realm and Nature Needs Half. It is the largest polygon by area, so leaving it in a sum or an average distorts the result. Exclude it with `WHERE ECO_ID <> 0`. This returns 846:
+- **847 rows, 846 ecoregions.** One row is 'Rock and Ice' (`ECO_ID` 0), with 'N/A' for biome, realm and Nature Needs Half. It is the largest polygon by area, so leaving it in a sum or an average distorts the result.
+<!-- SELECT ECO_NAME FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet') WHERE ECO_ID <> 0 AND area_km2 >= (SELECT area_km2 FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet') WHERE ECO_ID = 0) --> Exclude it with `WHERE ECO_ID <> 0`. This returns 846:
 
 ```sql
 SELECT count(*) AS ecoregions
@@ -51,7 +54,10 @@ ORDER BY ECO_NAME;
 ```
 
 - **Eight realms, not seven.** The paper refers to "the seven biogeographical realms"; `REALM` has eight values, counting Antarctica.
+<!-- SELECT 1 WHERE (SELECT count(DISTINCT REALM) FILTER (WHERE REALM <> 'N/A') FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet')) <> 8
+     OR NOT EXISTS (SELECT 1 FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet') WHERE REALM = 'Antarctica') -->
 - **`COLOR` is not unique.** Several ecoregions share a display colour, so do not use it as a key.
+<!-- SELECT 1 WHERE (SELECT count(DISTINCT COLOR) = count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet')) -->
 
 ## CRS
 
