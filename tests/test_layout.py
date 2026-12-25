@@ -13,7 +13,7 @@
    default role where it says so. A legend style's `match` labels are
    exactly the labels in the data, each with RESOLVE's colour for it, as
    measured by tools/build_data.py (tools/build_report.json): the legend
-   rule. The default style reads the feature's own COLOR.
+   rule. The default style reads the feature's own COLOR, grey where it is missing.
 4. Every column a style reads is in the PMTiles.
 
     python3 tests/test_layout.py
@@ -109,7 +109,8 @@ for st in eco.STYLES:
             if got[lb] != data_pairs[lb]:
                 fail(f"{st['id']}: {lb!r} is {got[lb]}, RESOLVE's {st['color_column']} is "
                      f"{data_pairs[lb]}")
-    elif expr[:2] != ["to-color", ["get", st["color_column"]]]:
+    elif expr[:3] != ["case", ["has", st["color_column"]],
+                      ["to-color", ["get", st["color_column"]], "#cccccc"]]:
         fail(f"{st['id']}: fill-color does not read {st['color_column']}")
     for col in filter(None, (st["label_column"], st["color_column"])):
         if col not in rep["tile_columns"]:

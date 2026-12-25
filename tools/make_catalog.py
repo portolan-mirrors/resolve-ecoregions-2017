@@ -96,12 +96,12 @@ COLUMN_DESC = {
     "ECO_ID": "Source column. RESOLVE's ecoregion identifier, unique per row; 0 is Rock and "
               "Ice. The join key to other datasets built on Ecoregions 2017, such as Google "
               "Earth Engine's `RESOLVE/ECOREGIONS/2017`.",
-    "SHAPE_LENG": "Source column. Perimeter computed by the publisher's GIS in the "
-                  "shapefile's geographic coordinates, so in degrees, not metres. RESOLVE does "
-                  "not document it.",
-    "SHAPE_AREA": "Source column. Area computed by the publisher's GIS in geographic "
-                  "coordinates, so in square degrees. It shrinks toward the poles; use "
-                  "`area_km2` for areas.",
+    "SHAPE_LENG": "Source column. Perimeter in the shapefile's geographic coordinates, so "
+                  "in degrees, not metres, like `SHAPE_AREA`. RESOLVE does not document it.",
+    "SHAPE_AREA": "Source column. Area in the shapefile's geographic coordinates, so in "
+                  "square degrees: its ratio to `area_km2` falls from about 12,300 km2 per "
+                  "unit at the equator toward the poles (AGENTS.md has the query). RESOLVE "
+                  "does not document it; use `area_km2` for areas.",
     "NNH_NAME": "Source column. Name of the Nature Needs Half category in `NNH`; 'N/A' for "
                 "Rock and Ice.",
     "COLOR": "Source column. RESOLVE's display colour for the ecoregion, as `#RRGGBB`. "
@@ -220,7 +220,8 @@ def build_style(st: dict, r: dict) -> dict:
         match.append("#cccccc")
         fill = match
     else:
-        fill = ["to-color", ["get", st["color_column"]], "#cccccc"]
+        col = st["color_column"]
+        fill = ["case", ["has", col], ["to-color", ["get", col], "#cccccc"], "#cccccc"]
     return {
         "version": 8,
         "name": f"{TITLE}: {st['title']}",
@@ -405,7 +406,8 @@ def build_collection(rep: dict, up: dict, data_dir: Path | None,
         "sci:citation": CITATION,
         "extent": {"spatial": {"bbox": [[max(-180.0, r["bbox"][0]), max(-90.0, r["bbox"][1]),
                                          min(180.0, r["bbox"][2]), min(90.0, r["bbox"][3])]]},
-                   "temporal": {"interval": [["2017-01-01T00:00:00Z", "2017-12-31T23:59:59Z"]]}},
+                   # The Earth Engine catalog dates the dataset 2017-04-05.
+                   "temporal": {"interval": [["2017-04-05T00:00:00Z", "2017-04-05T00:00:00Z"]]}},
         "updated": up["synced"],
         "resolve:source_updated": up["zip"]["last_modified"],
         "assets": assets,
@@ -450,7 +452,7 @@ License: [CC BY 4.0]({eco.LICENSE_URL}), as RESOLVE states on the [Ecoregions 20
 
 ## What the data describes
 
-An ecoregion is a large area of land with a distinct assemblage of natural communities and species. Ecoregions 2017 is RESOLVE's revision of the 2001 terrestrial ecoregions map of Olson et al.; Dinerstein et al. 2017 say it differs from the original in four regions: the Arabian Peninsula, some desert and drier ecoregions of Africa, Antarctica and the southeastern United States. The paper assigns each ecoregion to one of four Nature Needs Half categories, from the share of its area that is protected and the share of natural habitat that remains. The file has one row per ecoregion plus one 'Rock and Ice' row (`table:row_count` in [collection.json](collection.json)).
+"Ecoregions, in the simplest definition, are ecosystems of regional extent" ([Earth Engine catalog]({eco.GEE_URL})). Ecoregions 2017 is RESOLVE's revision of the 2001 terrestrial ecoregions map of Olson et al.; Dinerstein et al. 2017 say it differs from the original in four regions: the Arabian Peninsula, some desert and drier ecoregions of Africa, Antarctica and the southeastern United States. The paper assigns each ecoregion to one of four Nature Needs Half categories, from the share of its area that is protected and the share of natural habitat that remains. The file has one row per ecoregion plus one 'Rock and Ice' row (`table:row_count` in [collection.json](collection.json)).
 
 ## Columns
 

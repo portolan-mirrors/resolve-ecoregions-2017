@@ -20,10 +20,18 @@
       "source-layer": "ecoregions",
       "paint": {
         "fill-color": [
-          "to-color",
+          "case",
           [
-            "get",
+            "has",
             "COLOR"
+          ],
+          [
+            "to-color",
+            [
+              "get",
+              "COLOR"
+            ],
+            "#cccccc"
           ],
           "#cccccc"
         ],

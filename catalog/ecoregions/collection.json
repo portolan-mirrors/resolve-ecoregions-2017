@@ -62,8 +62,8 @@
     "temporal": {
       "interval": [
         [
-          "2017-01-01T00:00:00Z",
-          "2017-12-31T23:59:59Z"
+          "2017-04-05T00:00:00Z",
+          "2017-04-05T00:00:00Z"
         ]
       ]
     }
@@ -107,8 +107,8 @@
         "style",
         "default"
       ],
-      "file:size": 1160,
-      "file:checksum": "1220350551763253ba1b3c529964b9e3abab3ee1123c0e506821217ab4fa5a5c776c"
+      "file:size": 1299,
+      "file:checksum": "1220a8e38d620371ad8a52a037477bf78cb7067d95272ea4de38cd82ad23e18b62ae"
     },
     "style-biomes": {
       "href": "./styles/biomes.json",
@@ -331,12 +331,12 @@
     {
       "name": "SHAPE_LENG",
       "type": "float64",
-      "description": "Source column. Perimeter computed by the publisher's GIS in the shapefile's geographic coordinates, so in degrees, not metres. RESOLVE does not document it."
+      "description": "Source column. Perimeter in the shapefile's geographic coordinates, so in degrees, not metres, like `SHAPE_AREA`. RESOLVE does not document it."
     },
     {
       "name": "SHAPE_AREA",
       "type": "float64",
-      "description": "Source column. Area computed by the publisher's GIS in geographic coordinates, so in square degrees. It shrinks toward the poles; use `area_km2` for areas."
+      "description": "Source column. Area in the shapefile's geographic coordinates, so in square degrees: its ratio to `area_km2` falls from about 12,300 km2 per unit at the equator toward the poles (AGENTS.md has the query). RESOLVE does not document it; use `area_km2` for areas."
     },
     {
       "name": "NNH_NAME",

@@ -8,7 +8,7 @@ The 846 terrestrial ecoregions of the world in 14 biomes and 8 realms, with the 
 
 ## What the data describes
 
-An ecoregion is a large area of land with a distinct assemblage of natural communities and species. Ecoregions 2017 is RESOLVE's revision of the 2001 terrestrial ecoregions map of Olson et al.; Dinerstein et al. 2017 say it differs from the original in four regions: the Arabian Peninsula, some desert and drier ecoregions of Africa, Antarctica and the southeastern United States. The paper assigns each ecoregion to one of four Nature Needs Half categories, from the share of its area that is protected and the share of natural habitat that remains. The file has one row per ecoregion plus one 'Rock and Ice' row (`table:row_count` in [collection.json](collection.json)).
+"Ecoregions, in the simplest definition, are ecosystems of regional extent" ([Earth Engine catalog](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017)). Ecoregions 2017 is RESOLVE's revision of the 2001 terrestrial ecoregions map of Olson et al.; Dinerstein et al. 2017 say it differs from the original in four regions: the Arabian Peninsula, some desert and drier ecoregions of Africa, Antarctica and the southeastern United States. The paper assigns each ecoregion to one of four Nature Needs Half categories, from the share of its area that is protected and the share of natural habitat that remains. The file has one row per ecoregion plus one 'Rock and Ice' row (`table:row_count` in [collection.json](collection.json)).
 
 ## Columns
 
@@ -22,8 +22,8 @@ An ecoregion is a large area of land with a distinct assemblage of natural commu
 | `ECO_BIOME_` | string | Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Seven Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (AGENTS.md has the queries). |
 | `NNH` | int64 | Source column. Nature Needs Half category code, decoded by `NNH_NAME` and the `nnh` code table: 1 Half Protected, 2 Nature Could Reach Half Protected, 3 Nature Could Recover, 4 Nature Imperiled, 0 for Rock and Ice (not assessed). Thresholds are those of Dinerstein et al. 2017. |
 | `ECO_ID` | int64 | Source column. RESOLVE's ecoregion identifier, unique per row; 0 is Rock and Ice. The join key to other datasets built on Ecoregions 2017, such as Google Earth Engine's `RESOLVE/ECOREGIONS/2017`. |
-| `SHAPE_LENG` | float64 | Source column. Perimeter computed by the publisher's GIS in the shapefile's geographic coordinates, so in degrees, not metres. RESOLVE does not document it. |
-| `SHAPE_AREA` | float64 | Source column. Area computed by the publisher's GIS in geographic coordinates, so in square degrees. It shrinks toward the poles; use `area_km2` for areas. |
+| `SHAPE_LENG` | float64 | Source column. Perimeter in the shapefile's geographic coordinates, so in degrees, not metres, like `SHAPE_AREA`. RESOLVE does not document it. |
+| `SHAPE_AREA` | float64 | Source column. Area in the shapefile's geographic coordinates, so in square degrees: its ratio to `area_km2` falls from about 12,300 km2 per unit at the equator toward the poles (AGENTS.md has the query). RESOLVE does not document it; use `area_km2` for areas. |
 | `NNH_NAME` | string | Source column. Name of the Nature Needs Half category in `NNH`; 'N/A' for Rock and Ice. |
 | `COLOR` | string | Source column. RESOLVE's display colour for the ecoregion, as `#RRGGBB`. Several ecoregions share a colour. The default map style uses it. |
 | `COLOR_BIO` | string | Source column. RESOLVE's display colour for the biome, as `#RRGGBB`, one per `BIOME_NAME`. The biomes style uses it. |

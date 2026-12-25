@@ -61,6 +61,11 @@ ORDER BY ECO_NAME;
 - **`COLOR` is not unique.** Several ecoregions share a display colour, so do not use it as a key.
   <!-- SELECT 1 WHERE (SELECT count(DISTINCT COLOR) = count(*) FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/ecoregions.parquet')) -->
 
+## Related data
+
+- The [Earth Engine catalog](https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017) carries the same dataset as `RESOLVE/ECOREGIONS/2017`, with the same columns except `ECO_BIOME_`, so `ECO_ID` joins the two.
+- For finer ecoregions in the United States, the [Geoconnex catalog](https://storage.googleapis.com/harvest-geoconnex-us/stac/ref-ecoregions_level3/collection.json) holds US EPA Level III Ecoregions. They are a different classification; no key joins them to this one, so join by geometry.
+
 ## CRS
 
 All geometry is OGC:CRS84 (longitude, latitude in degrees), as in RESOLVE's shapefile. The GeoParquet has a `bbox` covering column; filter on it before a spatial predicate to skip row groups.
