@@ -49,7 +49,7 @@ WHERE bbox.xmin <= 36.82 AND bbox.xmax >= 36.82 AND bbox.ymin <= -1.29 AND bbox.
 
 - The Rock and Ice row has `BIOME_NUM` 11, which is also Tundra's number, and `BIOME_NAME` 'N/A'. Group by `BIOME_NAME`, or exclude `ECO_ID` 0, before you aggregate by biome.
 - 69 source polygons were invalid and were repaired with `ST_MakeValid`; no row was dropped. The collection README's provenance section has the details.
-- The geometry is the full-resolution shapefile geometry, about 160 MB in this file. To list or join attributes, select the columns you need and leave out `geometry`.
+- The geometry is the full-resolution shapefile geometry and makes up nearly all of the file (`file:size` of the `data` asset in [collection.json](collection.json)). To list or join attributes, select the columns you need and leave out `geometry`.
 
 ## Provenance
 

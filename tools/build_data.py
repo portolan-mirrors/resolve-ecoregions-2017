@@ -299,7 +299,7 @@ def build(con, shp: Path, out_dir: Path, exp: dict | None = None, tiles: bool = 
           "an NNH code has no definition in tools/ecoregions.py NNH_DEFINITIONS")
     prefixes = {r[0]: r[1] for r in con.execute(
         "SELECT left(ECO_BIOME_, 2), list_sort(list(DISTINCT REALM)) FROM out "
-        "WHERE ECO_BIOME_ <> 'N/A' GROUP BY 1").fetchall()}
+        "WHERE ECO_BIOME_ <> 'N/A' GROUP BY 1 ORDER BY 1").fetchall()}
     check(sorted(prefixes) == exp["realm_prefixes"],
           f"ECO_BIOME_ prefixes {sorted(prefixes)}, expected {exp['realm_prefixes']}")
 
