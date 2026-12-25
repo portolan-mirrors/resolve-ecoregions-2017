@@ -316,7 +316,7 @@
     {
       "name": "ECO_BIOME_",
       "type": "string",
-      "description": "Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Seven Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (AGENTS.md has the queries)."
+      "description": "Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Seven Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (the catalog guide, ../AGENTS.md, has the query)."
     },
     {
       "name": "NNH",
@@ -336,7 +336,7 @@
     {
       "name": "SHAPE_AREA",
       "type": "float64",
-      "description": "Source column. Area in the shapefile's geographic coordinates, so in square degrees: its ratio to `area_km2` falls from about 12,300 km2 per unit at the equator toward the poles (AGENTS.md has the query). RESOLVE does not document it; use `area_km2` for areas."
+      "description": "Source column. Area in the shapefile's geographic coordinates, so in square degrees: its ratio to `area_km2` falls from about 12,300 km2 per unit at the equator toward the poles (the catalog guide, ../AGENTS.md, has the query). RESOLVE does not document it; use `area_km2` for areas."
     },
     {
       "name": "NNH_NAME",

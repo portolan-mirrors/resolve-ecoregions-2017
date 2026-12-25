@@ -88,7 +88,8 @@ COLUMN_DESC = {
                   "two-digit biome number, for example `AF01`. RESOLVE publishes no code list; "
                   "the `realms` code table gives the prefixes measured per `REALM`. Seven "
                   "Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits "
-                  "differ from `BIOME_NUM` (AGENTS.md has the queries).",
+                  "differ from `BIOME_NUM` (the catalog guide, ../AGENTS.md, has the "
+                  "query).",
     "NNH": "Source column. Nature Needs Half category code, decoded by `NNH_NAME` and the "
            "`nnh` code table: 1 Half Protected, 2 Nature Could Reach Half Protected, "
            "3 Nature Could Recover, 4 Nature Imperiled, 0 for Rock and Ice (not assessed). "
@@ -100,7 +101,8 @@ COLUMN_DESC = {
                   "in degrees, not metres, like `SHAPE_AREA`. RESOLVE does not document it.",
     "SHAPE_AREA": "Source column. Area in the shapefile's geographic coordinates, so in "
                   "square degrees: its ratio to `area_km2` falls from about 12,300 km2 per "
-                  "unit at the equator toward the poles (AGENTS.md has the query). RESOLVE "
+                  "unit at the equator toward the poles (the catalog guide, ../AGENTS.md, has "
+                  "the query). RESOLVE "
                   "does not document it; use `area_km2` for areas.",
     "NNH_NAME": "Source column. Name of the Nature Needs Half category in `NNH`; 'N/A' for "
                 "Rock and Ice.",
@@ -146,8 +148,8 @@ def known_issues(r: dict) -> list[str]:
         "(Neotropic), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13.",
         "Dinerstein et al. 2017 speak of seven biogeographic realms; the data has eight `REALM` "
         "values, counting Antarctica.",
-        "`SHAPE_AREA` and `SHAPE_LENG` are in degrees, because the publisher computed them in "
-        "geographic coordinates. RESOLVE does not document them. Use `area_km2`.",
+        "`SHAPE_AREA` is in square degrees and `SHAPE_LENG` in degrees, not metric units. "
+        "RESOLVE does not document them. Use `area_km2`.",
         f"{r['invalid_polygons_repaired']} source polygons are invalid (DuckDB `ST_IsValid`). "
         "They were repaired with `ST_MakeValid`; no feature was dropped.",
         "The Nature Needs Half categories describe protection and habitat as assessed for the "

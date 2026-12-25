@@ -19,11 +19,11 @@ The 846 terrestrial ecoregions of the world in 14 biomes and 8 realms, with the 
 | `BIOME_NUM` | int32 | Source column. Biome number, 1 to 14, decoded by `BIOME_NAME` and the `biomes` code table. Stored as Real in the shapefile, here INTEGER. The Rock and Ice row carries 11 (Tundra's number) with `BIOME_NAME` 'N/A'; filter on `BIOME_NAME`, not on `BIOME_NUM`, to exclude it. |
 | `BIOME_NAME` | string | Source column. One of the 14 terrestrial biomes of Dinerstein et al. 2017, or 'N/A' for Rock and Ice. |
 | `REALM` | string | Source column. Biogeographic realm: Afrotropic, Antarctica, Australasia, Indomalayan, Nearctic, Neotropic, Oceania or Palearctic; 'N/A' for Rock and Ice. The paper speaks of seven realms; the data has these eight. |
-| `ECO_BIOME_` | string | Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Seven Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (AGENTS.md has the queries). |
+| `ECO_BIOME_` | string | Source column. Realm and biome code: a two-letter realm prefix and the two-digit biome number, for example `AF01`. RESOLVE publishes no code list; the `realms` code table gives the prefixes measured per `REALM`. Seven Oceania ecoregions carry the Neotropic prefix `NO`, and one row's digits differ from `BIOME_NUM` (the catalog guide, ../AGENTS.md, has the query). |
 | `NNH` | int64 | Source column. Nature Needs Half category code, decoded by `NNH_NAME` and the `nnh` code table: 1 Half Protected, 2 Nature Could Reach Half Protected, 3 Nature Could Recover, 4 Nature Imperiled, 0 for Rock and Ice (not assessed). Thresholds are those of Dinerstein et al. 2017. |
 | `ECO_ID` | int64 | Source column. RESOLVE's ecoregion identifier, unique per row; 0 is Rock and Ice. The join key to other datasets built on Ecoregions 2017, such as Google Earth Engine's `RESOLVE/ECOREGIONS/2017`. |
 | `SHAPE_LENG` | float64 | Source column. Perimeter in the shapefile's geographic coordinates, so in degrees, not metres, like `SHAPE_AREA`. RESOLVE does not document it. |
-| `SHAPE_AREA` | float64 | Source column. Area in the shapefile's geographic coordinates, so in square degrees: its ratio to `area_km2` falls from about 12,300 km2 per unit at the equator toward the poles (AGENTS.md has the query). RESOLVE does not document it; use `area_km2` for areas. |
+| `SHAPE_AREA` | float64 | Source column. Area in the shapefile's geographic coordinates, so in square degrees: its ratio to `area_km2` falls from about 12,300 km2 per unit at the equator toward the poles (the catalog guide, ../AGENTS.md, has the query). RESOLVE does not document it; use `area_km2` for areas. |
 | `NNH_NAME` | string | Source column. Name of the Nature Needs Half category in `NNH`; 'N/A' for Rock and Ice. |
 | `COLOR` | string | Source column. RESOLVE's display colour for the ecoregion, as `#RRGGBB`. Several ecoregions share a colour. The default map style uses it. |
 | `COLOR_BIO` | string | Source column. RESOLVE's display colour for the biome, as `#RRGGBB`, one per `BIOME_NAME`. The biomes style uses it. |
@@ -67,7 +67,7 @@ ORDER BY km2 DESC;
 - The Rock and Ice feature has `BIOME_NUM` 11, the number of Tundra. Group by `BIOME_NAME`, or exclude `ECO_ID` 0, before you aggregate by biome number.
 - The `ECO_BIOME_` prefix is not always the realm: seven Oceania ecoregions carry `NO` (Neotropic), and Socotra Island xeric shrublands is `AF07` with `BIOME_NUM` 13.
 - Dinerstein et al. 2017 speak of seven biogeographic realms; the data has eight `REALM` values, counting Antarctica.
-- `SHAPE_AREA` and `SHAPE_LENG` are in degrees, because the publisher computed them in geographic coordinates. RESOLVE does not document them. Use `area_km2`.
+- `SHAPE_AREA` is in square degrees and `SHAPE_LENG` in degrees, not metric units. RESOLVE does not document them. Use `area_km2`.
 - 69 source polygons are invalid (DuckDB `ST_IsValid`). They were repaired with `ST_MakeValid`; no feature was dropped.
 - The Nature Needs Half categories describe protection and habitat as assessed for the 2017 paper, not today's protected areas.
 
