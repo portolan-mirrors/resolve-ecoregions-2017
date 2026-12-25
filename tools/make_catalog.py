@@ -156,8 +156,8 @@ def known_issues(r: dict) -> list[str]:
         "RESOLVE does not document them. Use `area_km2`.",
         f"{r['invalid_polygons_repaired']} source polygons are invalid (DuckDB `ST_IsValid`). "
         "They were repaired with `ST_MakeValid`; no feature was dropped.",
-        "The Nature Needs Half categories describe protection and habitat as assessed for the "
-        "2017 paper, not today's protected areas.",
+        "RESOLVE and Dinerstein et al. 2017 publish no accuracy assessment of the ecoregion "
+        "boundaries, so none is given here.",
     ]
 
 

@@ -1,0 +1,64 @@
+{
+ "schema": "catalog-grader-report/1",
+ "catalog": "/home/ubuntu/resolve-ecoregions-2017/catalog (local tree at commit 0f36b05, with sync tooling; data files linked in at their relative paths)",
+ "repo": "/home/ubuntu/resolve-ecoregions-2017",
+ "grade": "A",
+ "complete": true,
+ "incomplete_reasons": [],
+ "ceiling": {"grade": "none", "reason": "rashid 0.5.2: 0 errors, 0 warnings, 1 info (PTL-PRO-002: RESOLVE publishes no STAC, so no canonical link)."},
+ "invented_claims": 0,
+ "areas": {
+  "machine-contract": {"grade": "A", "summary": "rashid clean; all 18 table:columns described; NNH, BIOME_NUM and ECO_BIOME_ decoded, with code tables; ECO_ID join documented."},
+  "honesty": {"grade": "A", "summary": "Claims checked agree with the data, the paper and the RESOLVE site; hand counts sit beside queries or claim checks; 7 claim checks hold; gaps stated."},
+  "documentation": {"grade": "A", "summary": "Both levels: data, creator, row count, vintage, schema, quickstart, uses and limits, known limitations; AGENTS cover joins, CRS, quirks, recipes, related data, provenance."},
+  "access": {"grade": "A", "summary": "7 queries on published URLs succeed, including a code-table join and a bbox-covering point lookup."},
+  "visuals": {"grade": "A", "summary": "Thumbnail passes the visual gate; three described data-driven styles (ecoregion, biome, NNH) in RESOLVE colours; legends match the data; tiles start at z0."},
+  "organization": {"grade": "A", "summary": "One collection holding one dataset; code tables are metadata assets of it; short lowercase ids, descriptive titles."},
+  "maintenance": {"grade": "A", "summary": "updated is the sync time, via names the RESOLVE site, email contact, nav links at both levels, docs generated; no broken links."},
+  "concision": {"grade": "B", "summary": "No filler, but the collection README states the 2017 NNH caveat twice (F1)."}
+ },
+ "a_requirements": {
+  "met": true,
+  "requirements": {
+   "git": {"met": true, "evidence": "tools/ build the catalog; vcs and issues links match the remote (/repo/vcs_link_matches_remote)."},
+   "ci": {"met": true, "evidence": "ci.yml runs rashid on pull_request (/repo/ci_validates_on_pull_request); docs-check.yml runs tests/test_queries.py with its claim checks weekly against the bucket (/repo/ci_checks_docs_on_schedule)."},
+   "logo": {"met": true, "evidence": "_assets/icon.png 64x64 loads; leaf over four biome bands reads at small size (viewed icon.png)."},
+   "registry": {"met": true, "evidence": "Waived for a registry submission (/registry/submission)."}
+  }
+ },
+ "a_plus": {
+  "awarded": false,
+  "requirements": {
+   "rashid-clean": {"met": true, "evidence": "0 errors, 0 warnings (/rashid)."},
+   "candid": {"met": false, "evidence": "Uses and inappropriate uses are now stated, but the docs do not say that RESOLVE publishes no accuracy assessment of the boundaries (F2)."},
+   "narrative": {"met": true, "evidence": "'What the data describes' explains ecoregions, the 2017 revision and the Nature Needs Half assessment."},
+   "experience": {"met": true, "evidence": "Thumbnail passes; the three styles show ecoregions, biomes and NNH; the bbox-covering point query runs."}
+  }
+ },
+ "computation": [
+  "Step 1 ceiling: none (rashid 0 errors, 0 warnings).",
+  "Step 2 areas: machine A, honesty A, documentation A, access A, visuals A, organization A, maintenance A, concision B.",
+  "Step 3 combine: lowest B; 7 of the other 7 areas are A, so raise one step to A.",
+  "Step 4 honesty cap: 0 invented claims. Grade A.",
+  "Step 5 ceiling: none. Grade A.",
+  "Step 6 A requirements: git, ci, logo met; registry waived. Grade A.",
+  "Step 7 A+: candid not met. Final A."
+ ],
+ "findings": [
+  {"id": "F1", "area": "concision", "severity": "minor", "kind": "duplicated", "where": {"node": "ecoregions", "file": "docs/ecoregions/README.md", "line": 80},
+   "quote": "The Nature Needs Half categories describe protection and habitat as assessed for the 2017 paper, not today's protected areas.",
+   "fact": null, "evidence": "The 'Uses and limits' section already says \"Do not read `NNH` as today's protection status: it is the 2017 assessment.\"",
+   "fix": "Keep the caveat in one of the two sections."},
+  {"id": "F2", "area": "documentation", "severity": "minor", "kind": "missing", "where": {"node": "ecoregions", "file": "docs/ecoregions/README.md", "line": null},
+   "quote": null, "fact": null, "evidence": "No statement on boundary accuracy or its absence; RESOLVE and the paper give none that I found.",
+   "fix": "State that RESOLVE publishes no accuracy assessment of the ecoregion boundaries."}
+ ],
+ "checked": {
+  "collections_read": [".", "ecoregions"],
+  "claims_checked": 27,
+  "unverified": [
+   {"quote": "[Dinerstein et al. 2017](https://doi.org/10.1093/biosci/bix014)", "where": {"node": ".", "file": "docs/root/README.md", "line": 7}, "reason": "doi.org answered 403 to the link checker (/links/refused); the article page at academic.oup.com was read separately."},
+   {"quote": "[RESOLVE](https://www.resolv.org/)", "where": {"node": ".", "file": "docs/root/README.md", "line": 21}, "reason": "The server reset the connection (/links/unreachable)."}
+  ]
+ }
+}
