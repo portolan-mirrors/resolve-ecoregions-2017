@@ -7,7 +7,7 @@
   "id": "resolve-ecoregions-2017",
   "title": "RESOLVE Ecoregions 2017",
   "description": "Mirror of [RESOLVE's Ecoregions 2017](https://ecoregions.appspot.com/), the 846 terrestrial ecoregions of the world in 14 biomes and 8 realms with their Nature Needs Half categories ([Dinerstein et al. 2017](https://doi.org/10.1093/biosci/bix014)), as GeoParquet with PMTiles map tiles, styles in RESOLVE's colours and decoded code tables. Converted from RESOLVE's shapefile with attribute values unchanged, under CC BY 4.0. Start with the [agent guide](AGENTS.md).",
-  "updated": "2026-12-25T03:49:46Z",
+  "updated": "2026-12-25T04:25:45Z",
   "links": [
     {
       "rel": "root",
