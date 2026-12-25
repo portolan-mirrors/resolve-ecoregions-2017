@@ -79,8 +79,8 @@
       "roles": [
         "data"
       ],
-      "file:size": 161318267,
-      "file:checksum": "1220611f68c6767aa907002a1a786e8c4518e3f926daead376f73839c5e2df376b8a",
+      "file:size": 174607877,
+      "file:checksum": "1220a5b236e7fec42d81d5f665733da0cbea9540c9077e4f108b4355c541bae1760e",
       "table:primary_geometry": "geometry",
       "table:row_count": 847
     },
@@ -92,8 +92,8 @@
       "roles": [
         "visual"
       ],
-      "file:size": 66112530,
-      "file:checksum": "122081a1ad025748a6e050861deb1786a98820c66ab52c150004bbc66e8feb812ab5",
+      "file:size": 66112531,
+      "file:checksum": "122044c71f06c7eac7627b0dd9382590135722433d28f83cc22d5707c2777623aa0c",
       "pmtiles:layers": [
         "ecoregions"
       ]
@@ -102,13 +102,13 @@
       "href": "./styles/ecoregions.json",
       "type": "application/vnd.mapbox.style+json",
       "title": "Ecoregions (RESOLVE colours)",
-      "description": "Each ecoregion in its own RESOLVE colour from the `COLOR` column, as on the Ecoregions 2017 map. the 847 features share 538 colours, so this style has no legend; hover a polygon or query `ECO_NAME`.",
+      "description": "Each ecoregion in its own RESOLVE colour from the `COLOR` column, as on the Ecoregions 2017 map. The 847 features share 538 colours, so this style has no legend; hover a polygon or query `ECO_NAME`.",
       "roles": [
         "style",
         "default"
       ],
       "file:size": 1160,
-      "file:checksum": "12205959ef9e0e74e15e7e5ed830ffd5944ab7412db063f3eb2ac5a68b8d24ca13f1"
+      "file:checksum": "1220350551763253ba1b3c529964b9e3abab3ee1123c0e506821217ab4fa5a5c776c"
     },
     "style-biomes": {
       "href": "./styles/biomes.json",

@@ -45,11 +45,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ecoregions as eco  # noqa: E402
 
 import duckdb  # noqa: E402
+import pyarrow.parquet as pq  # noqa: E402
 
 INCOMPLETE = ".promotion-incomplete"
 SOURCE_STAMP = ".source.json"
 REPORT = Path(__file__).resolve().parent / "build_report.json"
-CODE_TABLES = ("biomes", "realms", "nnh")
+ROW_GROUP = eco.ROW_GROUP
 
 
 def sha256(path: Path) -> str:
@@ -156,6 +157,10 @@ def table_hash(con, path: Path) -> str:
               FROM read_parquet({lit(path)})) t""").fetchone()[0]
 
 
+def n_rows(con) -> int:
+    return con.execute("SELECT count(*) FROM out").fetchone()[0]
+
+
 def load_source(con, shp: Path, exp: dict) -> int:
     """Read the shapefile into table `src` and run the source guards.
     Returns the number of invalid source polygons."""
@@ -236,8 +241,12 @@ def build(con, shp: Path, out_dir: Path, exp: dict | None = None, tiles: bool = 
                "encoding": "WKB", "geometry_types": ["MultiPolygon"],
                "bbox": [float(v) for v in ext],
                "covering": {"bbox": {k: ["bbox", k] for k in ("xmin", "ymin", "xmax", "ymax")}}}}}
-    # Small row groups: a few ecoregions hold most of the 240 MB of vertices,
-    # and a reader that filters on bbox should not fetch them all.
+    # DuckDB writes at least one 2,048-row vector per row group, so all 847
+    # rows would land in one group. pyarrow rewrites the Hilbert-ordered rows
+    # in groups of ROW_GROUP rows, keeping the "geo" key, so a reader that
+    # filters on bbox fetches only the groups it needs: a few ecoregions
+    # hold most of the 240 MB of vertices.
+    tmp = cdir / f".{eco.CID}.duckdb.parquet"
     con.execute(f"""
         COPY (
           SELECT * EXCLUDE (geometry), ST_AsWKB(geometry) AS geometry,
@@ -245,8 +254,15 @@ def build(con, shp: Path, out_dir: Path, exp: dict | None = None, tiles: bool = 
                              xmax := ST_XMax(geometry), ymax := ST_YMax(geometry)) AS bbox
           FROM out
           ORDER BY ST_Hilbert(geometry, ST_Extent(ST_MakeEnvelope(-180, -90, 180, 90))), ECO_ID
-        ) TO {lit(final)} (FORMAT parquet, COMPRESSION zstd, ROW_GROUP_SIZE 32,
+        ) TO {lit(tmp)} (FORMAT parquet, COMPRESSION zstd,
                         GEOPARQUET_VERSION 'NONE', KV_METADATA {{geo: {lit(json.dumps(geo))}}})""")
+    table = pq.read_table(tmp)
+    check(json.loads(table.schema.metadata[b"geo"]) == geo, "the geo metadata did not survive")
+    pq.write_table(table, final, row_group_size=ROW_GROUP, compression="zstd")
+    tmp.unlink()
+    groups = pq.ParquetFile(final).metadata.num_row_groups
+    check(groups == -(-n_rows(con) // ROW_GROUP), f"{groups} row groups, expected "
+          f"{-(-n_rows(con) // ROW_GROUP)} of {ROW_GROUP} rows")
     if tiles:
         subprocess.run(["gpio", "check", "all", str(final)], check=True, stdout=subprocess.DEVNULL)
     row_hash = table_hash(con, final)

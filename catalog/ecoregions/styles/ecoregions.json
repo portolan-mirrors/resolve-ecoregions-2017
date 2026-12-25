@@ -3,7 +3,7 @@
   "name": "RESOLVE Ecoregions 2017: Ecoregions (RESOLVE colours)",
   "metadata": {
     "portolan:collection": "ecoregions",
-    "description": "Each ecoregion in its own RESOLVE colour from the `COLOR` column, as on the Ecoregions 2017 map. the 847 features share 538 colours, so this style has no legend; hover a polygon or query `ECO_NAME`."
+    "description": "Each ecoregion in its own RESOLVE colour from the `COLOR` column, as on the Ecoregions 2017 map. The 847 features share 538 colours, so this style has no legend; hover a polygon or query `ECO_NAME`."
   },
   "sources": {
     "ecoregions": {

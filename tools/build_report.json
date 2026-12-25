@@ -192,30 +192,30 @@
    ]
   },
   "realm_prefixes": {
-   "AF": [
-    "Afrotropic"
-   ],
-   "NE": [
-    "Nearctic"
-   ],
-   "IN": [
-    "Indomalayan"
-   ],
-   "OC": [
-    "Oceania"
-   ],
    "PA": [
     "Palearctic"
-   ],
-   "AN": [
-    "Antarctica"
    ],
    "NO": [
     "Neotropic",
     "Oceania"
    ],
+   "AN": [
+    "Antarctica"
+   ],
    "AU": [
     "Australasia"
+   ],
+   "OC": [
+    "Oceania"
+   ],
+   "IN": [
+    "Indomalayan"
+   ],
+   "AF": [
+    "Afrotropic"
+   ],
+   "NE": [
+    "Nearctic"
    ]
   },
   "code_tables": {

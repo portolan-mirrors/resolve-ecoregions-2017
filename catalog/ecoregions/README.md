@@ -35,6 +35,8 @@ An ecoregion is a large area of land with a distinct assemblage of natural commu
 
 ## Code tables
 
+| Table | Contents |
+|---|---|
 | [`biomes.parquet`](https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/biomes.parquet) | One row per `BIOME_NUM` and `BIOME_NAME` pair in the data, with RESOLVE's `COLOR_BIO`, the number of rows and the summed `area_km2`. The Rock and Ice row shows as `BIOME_NUM` 11 with `BIOME_NAME` 'N/A'. |
 | [`realms.parquet`](https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/realms.parquet) | One row per `REALM`, with the `ECO_BIOME_` prefixes that occur with it, the number of rows and the summed `area_km2`. Measured from the data; RESOLVE publishes no code list. |
 | [`nnh.parquet`](https://data.source.coop/portolan-mirrors/resolve-ecoregions-2017/ecoregions/nnh.parquet) | One row per `NNH` code, with `NNH_NAME`, `COLOR_NNH`, the category definition from Dinerstein et al. 2017, the number of rows and the summed `area_km2`. |

@@ -244,7 +244,7 @@ def processing_notes(r: dict, src: dict) -> str:
             f"{r['invalid_polygons_repaired']} invalid polygons were repaired with DuckDB "
             "`ST_MakeValid`, keeping polygon parts, and every geometry is written as "
             "MULTIPOLYGON in OGC:CRS84. `area_km2` is added: the geodesic area on the WGS 84 "
-            "ellipsoid (`ST_Area_Spheroid`). Rows are in Hilbert order in row groups of 32, "
+            f"ellipsoid (`ST_Area_Spheroid`). Rows are in Hilbert order in row groups of {eco.ROW_GROUP}, "
             "with a `bbox` covering column (GeoParquet 1.1). The PMTiles carry every "
             "attribute and were built with tippecanoe " + " ".join(eco.TIPPECANOE_ARGS) +
             ". The code tables are grouped from the same file; NNH definitions are quoted "
@@ -457,6 +457,8 @@ An ecoregion is a large area of land with a distinct assemblage of natural commu
 
 ## Code tables
 
+| Table | Contents |
+|---|---|
 {tables}
 
 ## Quick start

@@ -29,7 +29,7 @@ FROM read_parquet('https://data.source.coop/portolan-mirrors/resolve-ecoregions-
 WHERE ECO_ID <> 0;
 ```
 
-- **`SHAPE_AREA` is in square degrees.** RESOLVE does not document it. One square degree is about 12,400 km2 at the equator and less toward the poles, which this shows. Use `area_km2`:
+- **`SHAPE_AREA` is in square degrees.** RESOLVE does not document it. One square degree is about 12,300 km2 at the equator and less toward the poles, which this shows. Use `area_km2`:
 
 ```sql
 SELECT round((bbox.ymin + bbox.ymax) / 2, -1) AS latitude_band,

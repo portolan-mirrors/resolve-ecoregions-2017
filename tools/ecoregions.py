@@ -66,7 +66,7 @@ STYLES = [
     {"id": "ecoregions", "title": "Ecoregions (RESOLVE colours)", "color_column": "COLOR",
      "label_column": None, "default": True,
      "description": "Each ecoregion in its own RESOLVE colour from the `COLOR` column, as on "
-                    "the Ecoregions 2017 map. the 847 features share {n_colors} colours, so this style "
+                    "the Ecoregions 2017 map. The 847 features share {n_colors} colours, so this style "
                     "has no legend; hover a polygon or query `ECO_NAME`."},
     {"id": "biomes", "title": "Biomes", "color_column": "COLOR_BIO",
      "label_column": "BIOME_NAME", "default": False,
@@ -77,6 +77,9 @@ STYLES = [
      "description": "The four Nature Needs Half categories of Dinerstein et al. 2017 in "
                     "RESOLVE's colours (`COLOR_NNH`), one legend entry per `NNH_NAME`."},
 ]
+
+# Rows per GeoParquet row group (tools/build_data.py).
+ROW_GROUP = 32
 
 # Every attribute goes into the tiles: the table is small.
 TILE_COLUMNS = [c for c, _ in COLUMNS] + ["area_km2"]
