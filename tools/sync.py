@@ -281,8 +281,8 @@ def rebuild(work: Path, new: dict, stamp: str, data_synced: str) -> int:
         raise SystemExit(f"the downloaded zip (MD5 {report['_source']['zip_md5']}) is not the "
                          f"one the probe saw (ETag {new['zip']['etag']}); retry later")
     if report[cid]["row_hash"] == old_report[cid]["row_hash"]:
-        print("the zip changed but its rows hash the same; recording the check and refreshing "
-              "the metadata (source checksum)")
+        print("the rebuilt rows hash the same as the published ones; recording the check and "
+              "refreshing the metadata (source checksum)")
         # The bucket keeps serving the files this report entry describes.
         report[cid] = old_report[cid]
         REPORT.write_text(json.dumps(report, indent=1, default=str) + "\n")
