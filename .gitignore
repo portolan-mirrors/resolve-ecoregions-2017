@@ -42,3 +42,4 @@ __pycache__/
 grades/*/*
 !grades/*/report.json
 !grades/*/report.md
+!grades/*/facts.json
